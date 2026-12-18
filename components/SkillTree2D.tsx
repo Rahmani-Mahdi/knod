@@ -1,383 +1,543 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import type { KnowledgeGraphBundle, GraphNode } from "@/packages/schema/graph";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type {
+  KnowledgeGraphBundle,
+  GraphNode,
+  GraphEdge,
+} from "@/packages/schema/graph";
 
 interface SkillTree2DProps {
   bundle: KnowledgeGraphBundle;
   direction: "upward" | "downward";
   selectedNodeId: string | null;
-  expandedTopics: Set<string>;
+  expandedTopics?: Set<string>;
+  onExpandTopic?: (topicId: string) => void;
   onSelectNode: (nodeId: string) => void;
-  onResetView: () => void;
+  onResetView?: () => void;
+  theme?: "cream" | "charcoal";
 }
 
 interface PositionedNode {
   node: GraphNode;
-  layer: number;
   x: number;
   y: number;
-  color: string;
-  hiddenChildrenCount: number;
+  depth: number;
 }
 
-const NODE_W = 210;
-const NODE_H = 72;
-const GAP_X = 32;
-const GAP_Y = 82;
+const CARD_W = 224;
+const CARD_H = 78;
+const GAP_X = 28;
+const GAP_Y = 76;
 const PAD_X = 64;
-const PAD_Y = 48;
+const PAD_Y = 56;
 
 export default function SkillTree2D({
   bundle,
   direction,
   selectedNodeId,
-  expandedTopics,
   onSelectNode,
-  onResetView,
 }: SkillTree2DProps) {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [showAll, setShowAll] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
-  // Mouse click-and-drag panning state
+  const [activeDisciplineId, setActiveDisciplineId] = useState<string>(
+    () => bundle.disciplines[0]?.id ?? "all"
+  );
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [zoom, setZoom] = useState(1);
   const [isDragging, setIsDragging] = useState(false);
-  const dragStartRef = useRef({ x: 0, y: 0, scrollLeft: 0, scrollTop: 0 });
-
-  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    // Only pan when dragging the background, not when clicking a button
-    if ((e.target as HTMLElement).closest("button")) return;
-    const el = scrollRef.current;
-    if (!el) return;
-    setIsDragging(true);
-    dragStartRef.current = {
-      x: e.clientX,
-      y: e.clientY,
-      scrollLeft: el.scrollLeft,
-      scrollTop: el.scrollTop,
-    };
-  };
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!isDragging || !scrollRef.current) return;
-    e.preventDefault();
-    const dx = e.clientX - dragStartRef.current.x;
-    const dy = e.clientY - dragStartRef.current.y;
-    scrollRef.current.scrollLeft = dragStartRef.current.scrollLeft - dx;
-    scrollRef.current.scrollTop = dragStartRef.current.scrollTop - dy;
-  };
-
-  const handleMouseUp = () => setIsDragging(false);
+  const dragStartRef = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
 
   const disciplineMap = useMemo(
     () => new Map(bundle.disciplines.map((d) => [d.id, d])),
     [bundle.disciplines]
   );
 
-  // Determine which nodes are currently visible (Beginner first, then progressively expanded)
-  const visibleNodeIds = useMemo(() => {
-    if (showAll) {
-      return new Set(bundle.nodes.map((n) => n.id));
-    }
-
-    const visible = new Set<string>();
+  const disciplineCounts = useMemo(() => {
+    const counts = new Map<string, number>();
     for (const n of bundle.nodes) {
-      if (n.difficulty === "beginner") visible.add(n.id);
-      if (expandedTopics.has(n.id) || selectedNodeId === n.id) {
-        visible.add(n.id);
-      }
+      counts.set(n.disciplineId, (counts.get(n.disciplineId) ?? 0) + 1);
     }
+    return counts;
+  }, [bundle.nodes]);
 
-    for (const edge of bundle.edges) {
-      if (expandedTopics.has(edge.source)) {
-        visible.add(edge.target);
-      }
-      if (selectedNodeId && edge.target === selectedNodeId) {
-        visible.add(edge.source);
-      }
+  // If the user selects a node via Search or the Drawer, auto-switch to its discipline
+  useEffect(() => {
+    if (!selectedNodeId) return;
+    const target = bundle.nodes.find((n) => n.id === selectedNodeId);
+    if (
+      target &&
+      activeDisciplineId !== "all" &&
+      target.disciplineId !== activeDisciplineId
+    ) {
+      setActiveDisciplineId(target.disciplineId);
     }
+  }, [selectedNodeId, bundle.nodes, activeDisciplineId]);
 
-    return visible;
-  }, [bundle, expandedTopics, selectedNodeId, showAll]);
-
+  // Compute focused nodes, edges, and parent-aligned row layout (zero unnecessary crossings)
   const layout = useMemo(() => {
-    const visibleNodes = bundle.nodes.filter((n) => visibleNodeIds.has(n.id));
-    const prereqMap = new Map<string, string[]>();
-    const childrenMap = new Map<string, string[]>();
+    const visibleNodes =
+      activeDisciplineId === "all"
+        ? bundle.nodes
+        : bundle.nodes.filter((n) => n.disciplineId === activeDisciplineId);
 
-    for (const n of bundle.nodes) {
-      prereqMap.set(n.id, []);
-      childrenMap.set(n.id, []);
+    const visibleIds = new Set(visibleNodes.map((n) => n.id));
+    const visibleEdges: GraphEdge[] = bundle.edges.filter(
+      (e) => visibleIds.has(e.source) && visibleIds.has(e.target)
+    );
+
+    // 1. Compute topological depth (foundations = 0, dependents = parent + 1)
+    const depthMap = new Map<string, number>();
+    const parentsMap = new Map<string, string[]>();
+    for (const n of visibleNodes) {
+      depthMap.set(n.id, 0);
+      parentsMap.set(n.id, []);
     }
-    for (const e of bundle.edges) {
-      if (e.relation === "prerequisite") {
-        prereqMap.get(e.target)?.push(e.source);
-        childrenMap.get(e.source)?.push(e.target);
+
+    for (const edge of visibleEdges) {
+      if (edge.relation === "prerequisite") {
+        parentsMap.get(edge.target)?.push(edge.source);
       }
     }
 
-    const depthCache = new Map<string, number>();
-    const visiting = new Set<string>();
-
-    const getDepth = (id: string): number => {
-      if (depthCache.has(id)) return depthCache.get(id)!;
-      if (visiting.has(id)) return 0;
-      visiting.add(id);
-      const prereqs = (prereqMap.get(id) ?? []).filter((p) =>
-        visibleNodeIds.has(p)
-      );
-      const depth =
-        prereqs.length === 0
-          ? 0
-          : Math.max(...prereqs.map((p) => getDepth(p))) + 1;
-      visiting.delete(id);
-      depthCache.set(id, depth);
-      return depth;
-    };
-
-    const layers = new Map<number, GraphNode[]>();
-    let maxLayer = 0;
-
-    for (const node of visibleNodes) {
-      const layer = getDepth(node.id);
-      maxLayer = Math.max(maxLayer, layer);
-      if (!layers.has(layer)) layers.set(layer, []);
-      layers.get(layer)!.push(node);
+    for (let pass = 0; pass < visibleNodes.length; pass++) {
+      let changed = false;
+      for (const edge of visibleEdges) {
+        if (edge.relation !== "prerequisite") continue;
+        const srcDepth = depthMap.get(edge.source) ?? 0;
+        const tgtDepth = depthMap.get(edge.target) ?? 0;
+        if (tgtDepth < srcDepth + 1) {
+          depthMap.set(edge.target, srcDepth + 1);
+          changed = true;
+        }
+      }
+      if (!changed) break;
     }
 
-    for (const list of layers.values()) {
-      list.sort((a, b) => a.disciplineId.localeCompare(b.disciplineId));
+    // 2. Group nodes by depth row
+    const rows = new Map<number, GraphNode[]>();
+    let maxDepth = 0;
+    for (const n of visibleNodes) {
+      const d = depthMap.get(n.id) ?? 0;
+      if (d > maxDepth) maxDepth = d;
+      const list = rows.get(d) ?? [];
+      list.push(n);
+      rows.set(d, list);
     }
 
-    const maxRowCount = Math.max(
-      ...Array.from(layers.values()).map((l) => l.length),
-      1
-    );
-    const totalWidth = Math.max(
-      maxRowCount * NODE_W + (maxRowCount - 1) * GAP_X + PAD_X * 2,
-      720
-    );
-    const totalHeight =
-      (maxLayer + 1) * NODE_H + maxLayer * GAP_Y + PAD_Y * 2;
+    let maxCols = 1;
+    for (const list of rows.values()) {
+      if (list.length > maxCols) maxCols = list.length;
+    }
 
-    const positioned: PositionedNode[] = [];
+    const rowCount = maxDepth + 1;
+    const canvasW = Math.max(
+      maxCols * CARD_W + Math.max(0, maxCols - 1) * GAP_X + PAD_X * 2,
+      640
+    );
+    const canvasH = Math.max(
+      rowCount * CARD_H + Math.max(0, rowCount - 1) * GAP_Y + PAD_Y * 2,
+      360
+    );
+
     const posMap = new Map<string, PositionedNode>();
 
-    for (let layer = 0; layer <= maxLayer; layer++) {
-      const rowNodes = layers.get(layer) ?? [];
-      const rowWidth =
-        rowNodes.length * NODE_W + Math.max(0, rowNodes.length - 1) * GAP_X;
-      const startX = (totalWidth - rowWidth) / 2;
+    // 3. Position each row sequentially, aligning children directly under/above their parent(s)
+    for (let depth = 0; depth <= maxDepth; depth++) {
+      const list = rows.get(depth) ?? [];
+      if (list.length === 0) continue;
 
-      const visualRow = direction === "upward" ? maxLayer - layer : layer;
-      const y = PAD_Y + visualRow * (NODE_H + GAP_Y);
+      if (depth === 0) {
+        list.sort((a, b) => {
+          const dc = a.disciplineId.localeCompare(b.disciplineId);
+          return dc !== 0 ? dc : a.title.localeCompare(b.title);
+        });
+      } else {
+        const getParentCenterX = (nodeId: string): number => {
+          const parents = parentsMap.get(nodeId) ?? [];
+          const positionedParents = parents
+            .map((pid) => posMap.get(pid))
+            .filter((p): p is PositionedNode => Boolean(p));
 
-      rowNodes.forEach((node, idx) => {
-        const x = startX + idx * (NODE_W + GAP_X);
-        const hiddenChildrenCount = (childrenMap.get(node.id) ?? []).filter(
-          (cid) => !visibleNodeIds.has(cid)
-        ).length;
-
-        const item: PositionedNode = {
-          node,
-          layer,
-          x,
-          y,
-          color: disciplineMap.get(node.disciplineId)?.color ?? "#5A8FF3",
-          hiddenChildrenCount,
+          if (positionedParents.length === 0) return Number.MAX_SAFE_INTEGER;
+          const sum = positionedParents.reduce(
+            (acc, p) => acc + p.x + CARD_W / 2,
+            0
+          );
+          return sum / positionedParents.length;
         };
-        positioned.push(item);
-        posMap.set(node.id, item);
+
+        list.sort((a, b) => {
+          const pa = getParentCenterX(a.id);
+          const pb = getParentCenterX(b.id);
+          if (pa !== pb) return pa - pb;
+          const dc = a.disciplineId.localeCompare(b.disciplineId);
+          return dc !== 0 ? dc : a.title.localeCompare(b.title);
+        });
+      }
+
+      const rowW = list.length * CARD_W + (list.length - 1) * GAP_X;
+      const startX = (canvasW - rowW) / 2;
+
+      // "upward": foundations (depth 0) at bottom, advanced at top
+      // "downward": foundations (depth 0) at top, advanced at bottom
+      const visualRow = direction === "upward" ? maxDepth - depth : depth;
+      const y = PAD_Y + visualRow * (CARD_H + GAP_Y);
+
+      list.forEach((node, idx) => {
+        const x = startX + idx * (CARD_W + GAP_X);
+        posMap.set(node.id, { node, x, y, depth });
       });
     }
 
-    return { positioned, posMap, totalWidth, totalHeight };
-  }, [bundle, disciplineMap, direction, visibleNodeIds]);
+    return { visibleNodes, visibleEdges, posMap, canvasW, canvasH };
+  }, [bundle.nodes, bundle.edges, activeDisciplineId, direction]);
 
-  const neighborIds = useMemo(() => {
-    const set = new Set<string>();
-    if (!selectedNodeId) return set;
-    set.add(selectedNodeId);
-    for (const e of bundle.edges) {
-      if (e.source === selectedNodeId) set.add(e.target);
-      if (e.target === selectedNodeId) set.add(e.source);
-    }
-    return set;
-  }, [bundle.edges, selectedNodeId]);
+  // Fit & center the active tree cleanly inside the viewport
+  const fitToView = useCallback(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const vw = el.clientWidth;
+    const vh = el.clientHeight;
+    if (vw === 0 || vh === 0) return;
+
+    const scaleX = (vw - 48) / layout.canvasW;
+    const scaleY = (vh - 48) / layout.canvasH;
+    const nextZoom = Math.min(1, Math.max(0.45, Math.min(scaleX, scaleY)));
+
+    const nextPanX = (vw - layout.canvasW * nextZoom) / 2;
+    const nextPanY = (vh - layout.canvasH * nextZoom) / 2;
+
+    setZoom(nextZoom);
+    setPan({ x: nextPanX, y: nextPanY });
+  }, [layout.canvasW, layout.canvasH]);
 
   useEffect(() => {
-    if (!selectedNodeId || !scrollRef.current) return;
-    const pos = layout.posMap.get(selectedNodeId);
-    if (!pos) return;
-    const container = scrollRef.current;
-    // Offset horizontal centering to account for the left-side drawer
-    const drawerOffset = 190;
-    container.scrollTo({
-      left: Math.max(
-        0,
-        pos.x + drawerOffset - container.clientWidth / 2 + NODE_W / 2
-      ),
-      top: Math.max(0, pos.y - container.clientHeight / 2 + NODE_H / 2),
-      behavior: "smooth",
-    });
-  }, [selectedNodeId, layout.posMap]);
+    fitToView();
+    window.addEventListener("resize", fitToView);
+    return () => window.removeEventListener("resize", fitToView);
+  }, [fitToView]);
 
-  const handleReset = () => {
-    setShowAll(false);
-    onResetView();
+  // Mouse-drag panning
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("button")) return;
+    setIsDragging(true);
+    dragStartRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      panX: pan.x,
+      panY: pan.y,
+    };
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isDragging) return;
+    const dx = e.clientX - dragStartRef.current.x;
+    const dy = e.clientY - dragStartRef.current.y;
+    setPan({
+      x: dragStartRef.current.panX + dx,
+      y: dragStartRef.current.panY + dy,
+    });
+  };
+
+  const handleMouseUp = () => setIsDragging(false);
+
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    const delta = e.deltaY < 0 ? 0.08 : -0.08;
+    setZoom((prev) =>
+      Math.min(1.5, Math.max(0.35, Number((prev + delta).toFixed(2))))
+    );
   };
 
   return (
     <div
-      ref={scrollRef}
-      onMouseDown={handleMouseDown}
-      onMouseMove={handleMouseMove}
-      onMouseUp={handleMouseUp}
-      onMouseLeave={handleMouseUp}
-      className={`h-screen w-screen overflow-auto pb-16 pt-24 select-none ${
-        isDragging ? "cursor-grabbing" : "cursor-grab"
-      }`}
+      className="flex h-screen w-screen flex-col pt-16"
       style={{
         backgroundColor: "var(--bg-canvas)",
-        paddingLeft: selectedNodeId ? 390 : 0,
-        transition: "padding-left 200ms ease",
+        color: "var(--ink-primary)",
       }}
     >
-      {/* Top Helper Bar */}
-      <div className="mb-2 flex flex-wrap items-center justify-center gap-2.5 px-6 text-xs">
-        <span style={{ color: "var(--ink-muted)" }}>
-          Drag background to pan · Click a node to reveal next topics
-        </span>
-        <button
-          type="button"
-          onClick={() => setShowAll((prev) => !prev)}
-          className="rounded-md border px-2.5 py-1 text-xs font-medium transition hover:opacity-80"
-          style={{
-            backgroundColor: "var(--surface)",
-            borderColor: "var(--border-subtle)",
-          }}
-        >
-          {showAll ? "Show Foundations Only" : "Expand Full Tree"}
-        </button>
-        <button
-          type="button"
-          onClick={handleReset}
-          className="rounded-md border px-2.5 py-1 text-xs font-medium transition hover:opacity-80"
-          style={{
-            backgroundColor: "var(--surface)",
-            borderColor: "var(--border-subtle)",
-          }}
-        >
-          Reset to Start
-        </button>
-      </div>
-
+      {/* Discipline Filter Bar */}
       <div
-        className="relative mx-auto"
+        className="z-10 flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5"
         style={{
-          width: layout.totalWidth,
-          height: layout.totalHeight,
+          backgroundColor: "var(--surface)",
+          borderColor: "var(--border-subtle)",
         }}
       >
-        <svg
-          width={layout.totalWidth}
-          height={layout.totalHeight}
-          className="pointer-events-none absolute inset-0"
-        >
-          {bundle.edges.map((edge, idx) => {
-            const s = layout.posMap.get(edge.source);
-            const t = layout.posMap.get(edge.target);
-            if (!s || !t) return null;
-
-            // Hide cross-discipline edges by default to prevent hairball clutter
-            const isCrossDiscipline =
-              s.node.disciplineId !== t.node.disciplineId;
-            const isActive =
-              selectedNodeId !== null &&
-              (edge.source === selectedNodeId || edge.target === selectedNodeId);
-            if (isCrossDiscipline && !isActive) return null;
-
-            const sx = s.x + NODE_W / 2;
-            const sy = direction === "upward" ? s.y : s.y + NODE_H;
-            const tx = t.x + NODE_W / 2;
-            const ty = direction === "upward" ? t.y + NODE_H : t.y;
-            const midY = (sy + ty) / 2;
-
-            // Fade unrelated edges heavily when a node is focused
-            const strokeOpacity = selectedNodeId
-              ? isActive
-                ? 0.92
-                : 0.06
-              : 0.22;
-
+        <div className="flex flex-wrap items-center gap-1.5">
+          {bundle.disciplines.map((disc) => {
+            const active = activeDisciplineId === disc.id;
+            const count = disciplineCounts.get(disc.id) ?? 0;
             return (
-              <path
-                key={`${edge.source}-${edge.target}-${idx}`}
-                d={`M ${sx} ${sy} C ${sx} ${midY}, ${tx} ${midY}, ${tx} ${ty}`}
-                fill="none"
-                stroke={isActive ? s.color : "var(--ink-muted)"}
-                strokeOpacity={strokeOpacity}
-                strokeWidth={isActive ? 2.5 : 1.1}
-                strokeDasharray={edge.relation === "related" ? "5 4" : undefined}
-              />
+              <button
+                key={disc.id}
+                type="button"
+                onClick={() => setActiveDisciplineId(disc.id)}
+                className="flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition hover:opacity-85"
+                style={{
+                  backgroundColor: active ? disc.color : "var(--bg-canvas)",
+                  color: active ? "#FFFFFF" : "var(--ink-primary)",
+                  borderColor: active ? disc.color : "var(--border-subtle)",
+                }}
+              >
+                {!active && (
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: disc.color }}
+                  />
+                )}
+                <span>{disc.name}</span>
+                <span
+                  className="text-[10px] opacity-75"
+                  style={{ color: active ? "#FFFFFF" : "var(--ink-muted)" }}
+                >
+                  {count}
+                </span>
+              </button>
             );
           })}
-        </svg>
 
-        {layout.positioned.map(({ node, x, y, color, hiddenChildrenCount }) => {
-          const isSelected = selectedNodeId === node.id;
-          const isDimmed =
-            selectedNodeId !== null && !neighborIds.has(node.id);
+          <button
+            type="button"
+            onClick={() => setActiveDisciplineId("all")}
+            className="rounded-full border px-3 py-1 text-xs font-medium transition hover:opacity-85"
+            style={{
+              backgroundColor:
+                activeDisciplineId === "all"
+                  ? "var(--ink-primary)"
+                  : "var(--bg-canvas)",
+              color:
+                activeDisciplineId === "all"
+                  ? "var(--bg-canvas)"
+                  : "var(--ink-primary)",
+              borderColor: "var(--border-subtle)",
+            }}
+          >
+            All ({bundle.nodes.length})
+          </button>
+        </div>
 
-          return (
-            <button
-              key={node.id}
-              type="button"
-              onClick={() => onSelectNode(node.id)}
-              className="absolute flex flex-col justify-between rounded-xl border px-3 py-2 text-left shadow-sm transition"
-              style={{
-                left: x,
-                top: y,
-                width: NODE_W,
-                height: NODE_H,
-                backgroundColor: "var(--surface)",
-                borderColor: isSelected ? color : "var(--border-subtle)",
-                borderWidth: isSelected ? 2 : 1,
-                opacity: isDimmed ? 0.3 : 1,
-              }}
-            >
-              <div className="flex items-center justify-between gap-1.5">
-                <div className="flex min-w-0 items-center gap-1.5">
+        {/* Zoom & Fit Controls */}
+        <div className="flex items-center gap-1.5 text-xs">
+          <button
+            type="button"
+            onClick={() =>
+              setZoom((z) => Math.max(0.35, Number((z - 0.15).toFixed(2))))
+            }
+            aria-label="Zoom out"
+            className="rounded-lg border px-2.5 py-1 font-medium transition hover:opacity-80"
+            style={{
+              backgroundColor: "var(--bg-canvas)",
+              borderColor: "var(--border-subtle)",
+            }}
+          >
+            −
+          </button>
+          <span
+            className="min-w-[44px] text-center text-[11px] font-medium"
+            style={{ color: "var(--ink-muted)" }}
+          >
+            {Math.round(zoom * 100)}%
+          </span>
+          <button
+            type="button"
+            onClick={() =>
+              setZoom((z) => Math.min(1.5, Number((z + 0.15).toFixed(2))))
+            }
+            aria-label="Zoom in"
+            className="rounded-lg border px-2.5 py-1 font-medium transition hover:opacity-80"
+            style={{
+              backgroundColor: "var(--bg-canvas)",
+              borderColor: "var(--border-subtle)",
+            }}
+          >
+            +
+          </button>
+          <button
+            type="button"
+            onClick={fitToView}
+            className="rounded-lg border px-3 py-1 font-medium transition hover:opacity-80"
+            style={{
+              backgroundColor: "var(--bg-canvas)",
+              borderColor: "var(--border-subtle)",
+            }}
+          >
+            Fit View
+          </button>
+        </div>
+      </div>
+
+      {/* Interactive Pannable / Zoomable Tree Canvas */}
+      <div
+        ref={containerRef}
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        onMouseUp={handleMouseUp}
+        onMouseLeave={handleMouseUp}
+        onWheel={handleWheel}
+        className={`relative flex-1 overflow-hidden select-none ${
+          isDragging ? "cursor-grabbing" : "cursor-grab"
+        }`}
+      >
+        <div
+          style={{
+            width: layout.canvasW,
+            height: layout.canvasH,
+            transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+            transformOrigin: "0 0",
+            transition: isDragging ? "none" : "transform 160ms ease-out",
+          }}
+          className="relative"
+        >
+          {/* Curved Directional Edges */}
+          <svg
+            width={layout.canvasW}
+            height={layout.canvasH}
+            className="pointer-events-none absolute inset-0"
+          >
+            <defs>
+              <marker
+                id="tree-arrow-default"
+                markerWidth="8"
+                markerHeight="8"
+                refX="6"
+                refY="4"
+                orient="auto"
+              >
+                <path
+                  d="M 0 0 L 8 4 L 0 8 z"
+                  fill="currentColor"
+                  opacity="0.45"
+                />
+              </marker>
+              <marker
+                id="tree-arrow-active"
+                markerWidth="8"
+                markerHeight="8"
+                refX="6"
+                refY="4"
+                orient="auto"
+              >
+                <path d="M 0 0 L 8 4 L 0 8 z" fill="#4A7FE0" />
+              </marker>
+            </defs>
+
+            {layout.visibleEdges.map((edge, idx) => {
+              const s = layout.posMap.get(edge.source);
+              const t = layout.posMap.get(edge.target);
+              if (!s || !t) return null;
+
+              const isCrossDiscipline =
+                s.node.disciplineId !== t.node.disciplineId;
+              const isActive =
+                selectedNodeId !== null &&
+                (edge.source === selectedNodeId ||
+                  edge.target === selectedNodeId);
+
+              if (isCrossDiscipline && !isActive) return null;
+
+              const sx = s.x + CARD_W / 2;
+              const tx = t.x + CARD_W / 2;
+
+              // Connect top-to-bottom or bottom-to-top depending on direction
+              const sy = direction === "upward" ? s.y : s.y + CARD_H;
+              const ty = direction === "upward" ? t.y + CARD_H + 5 : t.y - 5;
+              const midY = (sy + ty) / 2;
+
+              const disc = disciplineMap.get(s.node.disciplineId);
+              const isRelated = edge.relation === "related";
+
+              return (
+                <path
+                  key={`${edge.source}-${edge.target}-${idx}`}
+                  d={`M ${sx} ${sy} C ${sx} ${midY}, ${tx} ${midY}, ${tx} ${ty}`}
+                  fill="none"
+                  stroke={isActive ? disc?.color ?? "#4A7FE0" : "currentColor"}
+                  strokeOpacity={isActive ? 0.95 : 0.28}
+                  strokeWidth={isActive ? 2.5 : 1.5}
+                  strokeDasharray={isRelated ? "5 4" : undefined}
+                  markerEnd={
+                    isActive
+                      ? "url(#tree-arrow-active)"
+                      : "url(#tree-arrow-default)"
+                  }
+                />
+              );
+            })}
+          </svg>
+
+          {/* Topic Cards */}
+          {layout.visibleNodes.map((node) => {
+            const pos = layout.posMap.get(node.id);
+            if (!pos) return null;
+            const disc = disciplineMap.get(node.disciplineId);
+            const isSelected = selectedNodeId === node.id;
+
+            return (
+              <button
+                key={node.id}
+                type="button"
+                onClick={() => onSelectNode(node.id)}
+                className="absolute flex flex-col justify-between rounded-xl border px-3.5 py-2.5 text-left shadow-sm transition hover:scale-[1.02]"
+                style={{
+                  left: pos.x,
+                  top: pos.y,
+                  width: CARD_W,
+                  height: CARD_H,
+                  backgroundColor: "var(--surface)",
+                  borderColor: isSelected
+                    ? disc?.color ?? "#4A7FE0"
+                    : "var(--border-subtle)",
+                  borderWidth: isSelected ? 2 : 1,
+                  boxShadow: isSelected
+                    ? `0 0 0 3px ${(disc?.color ?? "#4A7FE0")}26`
+                    : undefined,
+                }}
+              >
+                <div className="flex items-start gap-2">
                   <span
-                    className="h-2.5 w-2.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: color }}
+                    className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: disc?.color ?? "#4A7FE0" }}
                   />
-                  <span className="truncate text-xs font-semibold">
+                  <span className="line-clamp-2 text-xs font-semibold leading-snug">
                     {node.title}
                   </span>
                 </div>
-                {hiddenChildrenCount > 0 && (
-                  <span
-                    className="shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
-                    style={{
-                      backgroundColor: "var(--bg-canvas)",
-                      color: "var(--ink-muted)",
-                    }}
-                  >
-                    +{hiddenChildrenCount}
-                  </span>
-                )}
-              </div>
 
-              <div
-                className="flex items-center justify-between text-[11px]"
-                style={{ color: "var(--ink-muted)" }}
-              >
-                <span className="capitalize">{node.difficulty}</span>
-                <span>{disciplineMap.get(node.disciplineId)?.name}</span>
-              </div>
-            </button>
-          );
-        })}
+                <div className="flex items-center justify-between text-[10px]">
+                  <span
+                    className="capitalize"
+                    style={{ color: "var(--ink-muted)" }}
+                  >
+                    {node.difficulty}
+                  </span>
+                  <span style={{ color: "var(--ink-muted)" }}>
+                    {node.resources.length > 0
+                      ? `${node.resources.length} resource${
+                          node.resources.length > 1 ? "s" : ""
+                        }`
+                      : disc?.name}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Bottom-right Direction Hint */}
+        <div
+          className="pointer-events-none fixed bottom-4 right-4 rounded-lg border px-3 py-1.5 text-[11px]"
+          style={{
+            backgroundColor: "var(--surface)",
+            borderColor: "var(--border-subtle)",
+            color: "var(--ink-muted)",
+          }}
+        >
+          {direction === "upward"
+            ? "↑ Foundations at bottom → Advanced at top · Drag to pan · Scroll to zoom"
+            : "↓ Foundations at top → Advanced at bottom · Drag to pan · Scroll to zoom"}
+        </div>
       </div>
     </div>
   );

@@ -3,424 +3,756 @@
   "generatedAt": "2026-12-18T00:00:00.000Z",
   "disciplines": [
     {
-      "id": "mathematics",
-      "name": "Mathematics",
-      "color": "#F59E0B",
-      "description": "Foundational structures, calculus, probability, and control theory."
-    },
-    {
       "id": "physics",
       "name": "Physics",
-      "color": "#5A8FF3",
-      "description": "Classical, electromagnetic, and quantum systems including superconducting qubits."
+      "color": "#4A7FE0",
+      "description": "Study of matter, energy, spacetime, and fundamental interactions from subatomic particles to cosmological scales."
+    },
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "color": "#D98A2B",
+      "description": "Abstract structures, proof, analysis, algebra, geometry, probability, optimization, and numerical methods."
     },
     {
       "id": "computer-science",
       "name": "Computer Science",
-      "color": "#10B981",
-      "description": "Algorithms, systems architecture, hardware DSP, and web engineering."
+      "color": "#2E9E75",
+      "description": "Computation, algorithms, software systems, graphics, security, AI, and quantum hardware control."
+    },
+    {
+      "id": "philosophy",
+      "name": "Philosophy",
+      "color": "#8B68D6",
+      "description": "Inquiry into knowledge, logic, reality, mind, science, and technology."
+    },
+    {
+      "id": "chemistry",
+      "name": "Chemistry",
+      "color": "#D45D5D",
+      "description": "Composition, structure, energetics, reactions, materials, and molecular analysis."
+    },
+    {
+      "id": "biology",
+      "name": "Biology & Life Sciences",
+      "color": "#3A9D5D",
+      "description": "Living systems from cells, genes, and neural circuits to evolution, ecology, and synthetic biology."
+    },
+    {
+      "id": "economics-social",
+      "name": "Economics & Social Sciences",
+      "color": "#C87D28",
+      "description": "Markets, incentives, game theory, macroeconomics, causal inference, behavior, and institutions."
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering",
+      "color": "#3B6EC9",
+      "description": "Applying physical and mathematical principles to build circuits, control loops, materials, and robots."
+    },
+    {
+      "id": "art-design",
+      "name": "Art & Design",
+      "color": "#B8568C",
+      "description": "Visual perception, composition, typography, UI/3D/interactive media, sound, and design history."
     }
   ],
   "nodes": [
     {
-      "id": "math-linear-algebra",
-      "title": "Linear Algebra",
-      "disciplineId": "mathematics",
-      "summary": "Vector spaces, matrices, eigenvalues, and inner products essential for quantum mechanics and graphics.",
+      "id": "sub-phys-classical-em",
+      "title": "Classical Mechanics & Electrodynamics",
+      "disciplineId": "physics",
+      "summary": "Analytical mechanics, Maxwell's equations, wave optics, and electromagnetic resonators.",
       "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "top-phys-classical-mechanics",
+      "title": "Newtonian Mechanics & Lagrangian/Hamiltonian Formalism",
+      "disciplineId": "physics",
+      "summary": "Forces, conservation laws, action principles, and canonical phase-space formulations.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "leaf-phys-action-euler-lagrange",
+      "title": "Generalized Coordinates, Least Action & Euler-Lagrange Equations",
+      "disciplineId": "physics",
+      "summary": "Formulating equations of motion from constrained coordinates and stationary action principles.",
+      "difficulty": "advanced",
       "resources": [
         {
-          "id": "r-la-1",
-          "title": "3Blue1Brown: Essence of Linear Algebra",
-          "url": "https://www.3blue1brown.com/topics/linear-algebra",
-          "type": "video",
+          "id": "res-phys-01",
+          "title": "MIT OCW 8.09 Classical Mechanics III",
+          "url": "https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/",
+          "type": "course",
+          "difficulty": "intermediate",
           "status": "approved",
-          "upvotes": 42
+          "upvotes": 38
         }
       ]
     },
     {
-      "id": "math-calculus",
-      "title": "Multivariable Calculus",
-      "disciplineId": "mathematics",
-      "summary": "Partial derivatives, gradients, vector fields, and multiple integrals.",
-      "difficulty": "beginner",
+      "id": "top-phys-electrodynamics",
+      "title": "Classical Electrodynamics & Maxwell's Equations",
+      "disciplineId": "physics",
+      "summary": "Electrostatics, magnetostatics, boundary-value problems, electromagnetic waves, and radiation.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "leaf-phys-maxwell-waves",
+      "title": "Faraday's Law, Displacement Current & Electromagnetic Waves",
+      "disciplineId": "physics",
+      "summary": "Time-varying fields, Poynting energy flux, and wave propagation in media.",
+      "difficulty": "advanced",
       "resources": [
         {
-          "id": "r-calc-1",
-          "title": "MIT OCW 18.02 Multivariable Calculus",
-          "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/",
+          "id": "res-phys-02",
+          "title": "Electrodynamics Lecture Notes & Problem Sets",
+          "url": "https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/",
           "type": "course",
+          "difficulty": "intermediate",
           "status": "approved",
           "upvotes": 31
         }
       ]
     },
     {
-      "id": "math-diff-eq",
-      "title": "Differential Equations",
-      "disciplineId": "mathematics",
-      "summary": "Ordinary and partial differential equations modeling dynamical systems.",
-      "difficulty": "intermediate",
-      "resources": []
-    },
-    {
-      "id": "math-complex-analysis",
-      "title": "Complex Analysis",
-      "disciplineId": "mathematics",
-      "summary": "Functions of complex variables, contour integration, and analyticity.",
-      "difficulty": "intermediate",
-      "resources": []
-    },
-    {
-      "id": "math-probability",
-      "title": "Probability & Stochastic Processes",
-      "disciplineId": "mathematics",
-      "summary": "Random variables, Bayes' theorem, Markov chains, and stochastic differential equations.",
-      "difficulty": "intermediate",
-      "resources": []
-    },
-    {
-      "id": "math-fourier",
-      "title": "Fourier & Signal Analysis",
-      "disciplineId": "mathematics",
-      "summary": "Frequency-domain decomposition, transforms, and spectral filtering.",
-      "difficulty": "intermediate",
-      "resources": []
-    },
-    {
-      "id": "math-control-theory",
-      "title": "Classical & Modern Control Theory",
-      "disciplineId": "mathematics",
-      "summary": "Feedback loops, PID controllers, state-space models, and Kalman filtering.",
-      "difficulty": "advanced",
-      "resources": [
-        {
-          "id": "r-ctrl-1",
-          "title": "Steve Brunton: Control Bootcamp",
-          "url": "https://databookuw.com/",
-          "type": "course",
-          "status": "approved",
-          "upvotes": 27
-        }
-      ]
-    },
-    {
-      "id": "math-optimization",
-      "title": "Numerical Optimization",
-      "disciplineId": "mathematics",
-      "summary": "Gradient descent, convex optimization, and trajectory optimization methods.",
-      "difficulty": "advanced",
-      "resources": []
-    },
-    {
-      "id": "phys-classical",
-      "title": "Classical Mechanics",
+      "id": "sub-phys-quantum-info",
+      "title": "Quantum Mechanics & Quantum Information",
       "disciplineId": "physics",
-      "summary": "Newtonian, Lagrangian, and Hamiltonian formulations of physical motion.",
+      "summary": "Quantum states, open-system dynamics, measurement theory, and quantum control.",
       "difficulty": "beginner",
-      "resources": [
-        {
-          "id": "r-cm-1",
-          "title": "The Feynman Lectures on Physics Vol. I",
-          "url": "https://www.feynmanlectures.caltech.edu/I_toc.html",
-          "type": "book",
-          "status": "approved",
-          "upvotes": 50
-        }
-      ]
-    },
-    {
-      "id": "phys-em",
-      "title": "Electromagnetism",
-      "disciplineId": "physics",
-      "summary": "Maxwell's equations, waves, cavities, and microwave transmission lines.",
-      "difficulty": "intermediate",
-      "resources": [
-        {
-          "id": "r-em-1",
-          "title": "The Feynman Lectures on Physics Vol. II",
-          "url": "https://www.feynmanlectures.caltech.edu/II_toc.html",
-          "type": "book",
-          "status": "approved",
-          "upvotes": 44
-        }
-      ]
-    },
-    {
-      "id": "phys-qm",
-      "title": "Quantum Mechanics",
-      "disciplineId": "physics",
-      "summary": "Hilbert spaces, Schrödinger equation, spin, and unitary time evolution.",
-      "difficulty": "intermediate",
-      "resources": [
-        {
-          "id": "r-qm-1",
-          "title": "The Feynman Lectures on Physics Vol. III",
-          "url": "https://www.feynmanlectures.caltech.edu/III_toc.html",
-          "type": "book",
-          "status": "approved",
-          "upvotes": 48
-        }
-      ]
-    },
-    {
-      "id": "phys-open-quantum",
-      "title": "Open Quantum Systems",
-      "disciplineId": "physics",
-      "summary": "Density matrices, decoherence, T1/T2 relaxation, and Lindblad master equations.",
-      "difficulty": "advanced",
       "resources": []
     },
     {
-      "id": "phys-superconducting-circuits",
-      "title": "Superconducting Circuits & Josephson Junctions",
+      "id": "top-phys-qm-foundations",
+      "title": "Foundations of Quantum Mechanics",
       "disciplineId": "physics",
-      "summary": "Macroscopic quantum coherence, nonlinear inductors, and circuit quantization.",
+      "summary": "Hilbert spaces, linear operators, commutation relations, measurement, and time evolution.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "leaf-phys-hilbert-evolution",
+      "title": "State Vectors, Hilbert Spaces, Operators & Unitary Evolution",
+      "disciplineId": "physics",
+      "summary": "Core mathematical formalism of quantum states, observables, expectation values, and unitary dynamics.",
       "difficulty": "advanced",
       "resources": [
         {
-          "id": "r-sc-1",
-          "title": "A Quantum Engineer's Guide to Superconducting Qubits",
-          "url": "https://arxiv.org/abs/1904.06560",
+          "id": "res-phys-03",
+          "title": "MIT OCW 8.04 Quantum Physics I",
+          "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/",
+          "type": "course",
+          "difficulty": "beginner",
+          "status": "approved",
+          "upvotes": 54
+        }
+      ]
+    },
+    {
+      "id": "top-phys-open-quantum",
+      "title": "Open Quantum Systems & Input-Output Theory",
+      "disciplineId": "physics",
+      "summary": "System-environment interaction, decoherence, master equations, and quantum trajectories.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "leaf-phys-lindblad-master",
+      "title": "Lindblad Master Equation, Kraus Operators & Decoherence",
+      "disciplineId": "physics",
+      "summary": "Markovian open-system generator preserving trace and complete positivity alongside decoherence channels.",
+      "difficulty": "advanced",
+      "resources": [
+        {
+          "id": "res-phys-04",
+          "title": "A Short Introduction to the Lindblad Master Equation (arXiv)",
+          "url": "https://arxiv.org/abs/1906.04478",
           "type": "paper",
+          "difficulty": "intermediate",
           "status": "approved",
-          "upvotes": 61
+          "upvotes": 41
         }
       ]
     },
     {
-      "id": "phys-circuit-qed",
-      "title": "Circuit QED",
+      "id": "leaf-phys-quantum-trajectories-sme",
+      "title": "Quantum Trajectories & Stochastic Master Equations",
       "disciplineId": "physics",
-      "summary": "Coupling artificial atoms to microwave resonators in the Jaynes-Cummings regime.",
+      "summary": "Conditioned quantum state evolution under continuous monitoring and stochastic unraveling.",
       "difficulty": "advanced",
       "resources": []
     },
     {
-      "id": "phys-transmon",
-      "title": "Transmon Qubits",
-      "disciplineId": "physics",
-      "summary": "Charge-insensitive superconducting qubits designed for high coherence and microwave control.",
-      "difficulty": "advanced",
-      "resources": []
-    },
-    {
-      "id": "phys-quantum-measurement",
-      "title": "Quantum Measurement Theory",
-      "disciplineId": "physics",
-      "summary": "Projective measurements, POVMs, weak measurements, and measurement back-action.",
-      "difficulty": "advanced",
-      "resources": []
-    },
-    {
-      "id": "phys-dispersive-readout",
-      "title": "Dispersive Qubit Readout",
-      "disciplineId": "physics",
-      "summary": "Extracting qubit state via state-dependent frequency shifts of a coupled microwave resonator.",
-      "difficulty": "advanced",
-      "resources": []
-    },
-    {
-      "id": "phys-quantum-trajectories",
-      "title": "Quantum Trajectories & Filtering",
-      "disciplineId": "physics",
-      "summary": "Stochastic master equations and real-time quantum state estimation from noisy measurement records.",
-      "difficulty": "advanced",
-      "resources": []
-    },
-    {
-      "id": "phys-optimal-control",
-      "title": "Quantum Optimal Control (GRAPE/CRAB)",
-      "disciplineId": "physics",
-      "summary": "Pulse shaping algorithms that synthesize high-fidelity gates while minimizing leakage.",
-      "difficulty": "advanced",
-      "resources": []
-    },
-    {
-      "id": "phys-dynamical-decoupling",
-      "title": "Dynamical Decoupling",
-      "disciplineId": "physics",
-      "summary": "Open-loop pulse sequences that suppress low-frequency environmental noise.",
-      "difficulty": "advanced",
-      "resources": []
-    },
-    {
-      "id": "phys-quantum-feedback",
+      "id": "top-phys-quantum-feedback-control",
       "title": "Quantum Feedback Control",
       "disciplineId": "physics",
-      "summary": "Closed-loop active stabilization, fast reset, and real-time error mitigation using measurement feedback.",
+      "summary": "Real-time steering, stabilization, and error suppression of quantum systems using measurement or coherent feedback.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "leaf-phys-measurement-feedback",
+      "title": "Measurement-Based Feedback (Weak Measurement, Filtering & SME)",
+      "disciplineId": "physics",
+      "summary": "Using classical measurement records and quantum state filters to drive control actuators in real time.",
       "difficulty": "advanced",
       "resources": [
         {
-          "id": "r-qfc-1",
-          "title": "QuTiP: Quantum Toolbox in Python",
-          "url": "https://qutip.org/",
-          "type": "documentation",
-          "status": "approved",
-          "upvotes": 35
-        }
-      ]
-    },
-    {
-      "id": "cs-programming",
-      "title": "Programming Fundamentals",
-      "disciplineId": "computer-science",
-      "summary": "Variables, control flow, functions, types, and modular software design.",
-      "difficulty": "beginner",
-      "resources": []
-    },
-    {
-      "id": "cs-data-structures",
-      "title": "Data Structures",
-      "disciplineId": "computer-science",
-      "summary": "Arrays, hash maps, trees, graphs, and memory layout tradeoffs.",
-      "difficulty": "beginner",
-      "resources": []
-    },
-    {
-      "id": "cs-algorithms",
-      "title": "Algorithms & Graph Traversal",
-      "disciplineId": "computer-science",
-      "summary": "BFS, DFS, shortest paths, topological sort, and complexity analysis.",
-      "difficulty": "intermediate",
-      "resources": []
-    },
-    {
-      "id": "cs-architecture",
-      "title": "Computer Architecture",
-      "disciplineId": "computer-science",
-      "summary": "CPUs, memory hierarchy, caches, and digital logic fundamentals.",
-      "difficulty": "intermediate",
-      "resources": []
-    },
-    {
-      "id": "cs-fpga-dsp",
-      "title": "FPGA & Real-Time DSP",
-      "disciplineId": "computer-science",
-      "summary": "Low-latency digital signal processing and hardware state machines for sub-microsecond control loops.",
-      "difficulty": "advanced",
-      "resources": []
-    },
-    {
-      "id": "cs-os",
-      "title": "Operating Systems",
-      "disciplineId": "computer-science",
-      "summary": "Processes, threads, virtual memory, concurrency, and file systems.",
-      "difficulty": "intermediate",
-      "resources": []
-    },
-    {
-      "id": "cs-networking",
-      "title": "Computer Networking",
-      "disciplineId": "computer-science",
-      "summary": "TCP/IP, DNS, HTTP/HTTPS, TLS, and how data travels across the internet.",
-      "difficulty": "intermediate",
-      "resources": []
-    },
-    {
-      "id": "cs-databases",
-      "title": "Relational Databases & SQL",
-      "disciplineId": "computer-science",
-      "summary": "Schema design, indexing, transactions, and querying with PostgreSQL.",
-      "difficulty": "intermediate",
-      "resources": [
-        {
-          "id": "r-db-1",
-          "title": "PostgreSQL Official Documentation",
-          "url": "https://www.postgresql.org/docs/",
-          "type": "documentation",
+          "id": "res-phys-05",
+          "title": "Quantum Feedback Control: Theory and Applications (arXiv)",
+          "url": "https://arxiv.org/abs/1407.8536",
+          "type": "paper",
+          "difficulty": "advanced",
           "status": "approved",
           "upvotes": 29
         }
       ]
     },
     {
-      "id": "cs-web-fundamentals",
-      "title": "Web Fundamentals (HTML, CSS, TypeScript)",
-      "disciplineId": "computer-science",
-      "summary": "Browser DOM, responsive styling, React components, and type-safe frontend engineering.",
-      "difficulty": "beginner",
-      "resources": [
-        {
-          "id": "r-web-1",
-          "title": "MDN Web Docs",
-          "url": "https://developer.mozilla.org/",
-          "type": "documentation",
-          "status": "approved",
-          "upvotes": 55
-        }
-      ]
+      "id": "leaf-phys-coherent-feedback",
+      "title": "Coherent Quantum Feedback & Autonomous Controllers",
+      "disciplineId": "physics",
+      "summary": "Direct quantum-to-quantum signal coupling without classical measurement collapse.",
+      "difficulty": "advanced",
+      "resources": []
     },
     {
-      "id": "cs-backend-apis",
-      "title": "Backend APIs & Authentication",
-      "disciplineId": "computer-science",
-      "summary": "REST endpoints, OAuth, session management, schema validation, and rate limiting.",
+      "id": "sub-phys-condensed-matter",
+      "title": "Condensed Matter & Experimental Physics",
+      "disciplineId": "physics",
+      "summary": "Crystals, 2D materials, superconductivity, quantum transport, and surface/scanning probe characterization.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-phys-2d-materials-transport",
+      "title": "Low-Dimensional Materials, Superconductivity & Quantum Transport",
+      "disciplineId": "physics",
+      "summary": "Band structures, 2D lattices, Josephson junctions, and Landauer/NEGF transport.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "leaf-phys-surface-probe",
+      "title": "Surface & Scanning Probe Microscopy (STM, AFM, XRD, XPS, SQUID)",
+      "disciplineId": "physics",
+      "summary": "Atomic, chemical, structural, and local magnetic imaging of surfaces and quantum devices.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "sub-phys-stat-rel-qft",
+      "title": "Statistical Mechanics, Relativity & QFT",
+      "disciplineId": "physics",
+      "summary": "Ensembles, phase transitions, relativistic spacetime, and quantum field theory.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-phys-stat-mech-qft",
+      "title": "Ensembles, Phase Transitions, Relativity & Quantum Fields",
+      "disciplineId": "physics",
+      "summary": "Statistical ensembles, curved spacetime, and quantized fields.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "sub-math-foundations",
+      "title": "Foundations & Proof",
+      "disciplineId": "mathematics",
+      "summary": "Logic, set theory, proof techniques, combinatorics, and graph theory.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-math-logic-graphs",
+      "title": "Logic, Proofs, Set Theory, Combinatorics & Graph Theory",
+      "disciplineId": "mathematics",
+      "summary": "Formal reasoning, discrete structures, and network/graph properties.",
       "difficulty": "intermediate",
       "resources": []
     },
     {
-      "id": "cs-distributed-systems",
-      "title": "Distributed Systems & Offline Sync",
-      "disciplineId": "computer-science",
-      "summary": "Caching, replication, consistency models, and resilient client-server architectures.",
+      "id": "sub-math-analysis-de",
+      "title": "Analysis & Differential Equations",
+      "disciplineId": "mathematics",
+      "summary": "Calculus, real/complex analysis, ODEs/PDEs, and stochastic calculus.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-math-stochastic-ito",
+      "title": "Brownian Motion, Itô's Lemma, SDEs & Fokker-Planck",
+      "disciplineId": "mathematics",
+      "summary": "Continuous-time stochastic integration and differential equations driving noisy dynamics.",
       "difficulty": "advanced",
+      "resources": [
+        {
+          "id": "res-math-01",
+          "title": "Stochastic Differential Equations Notes",
+          "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/",
+          "type": "course",
+          "difficulty": "advanced",
+          "status": "approved",
+          "upvotes": 24
+        }
+      ]
+    },
+    {
+      "id": "sub-math-algebra-geometry",
+      "title": "Algebra & Geometry",
+      "disciplineId": "mathematics",
+      "summary": "Linear algebra, group/Lie theory, and differential geometry on manifolds.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-math-linear-algebra-spectral",
+      "title": "Vector Spaces, Eigenvalues, SVD, Spectral Theorem & Tensor Products",
+      "disciplineId": "mathematics",
+      "summary": "Linear transformations, decompositions, and multi-system tensor spaces.",
+      "difficulty": "intermediate",
+      "resources": [
+        {
+          "id": "res-math-02",
+          "title": "3Blue1Brown: Essence of Linear Algebra",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "type": "video",
+          "difficulty": "beginner",
+          "status": "approved",
+          "upvotes": 120
+        }
+      ]
+    },
+    {
+      "id": "sub-math-prob-opt",
+      "title": "Probability & Optimization",
+      "disciplineId": "mathematics",
+      "summary": "Markov processes, estimation/filtering, optimal control, and numerical computation.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-math-estimation-optimal-control",
+      "title": "Bayesian Estimation, Kalman Filtering, LQR & Numerical Methods",
+      "disciplineId": "mathematics",
+      "summary": "State estimation under uncertainty, optimal feedback laws, and numerical solvers.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "sub-cs-prog-eng",
+      "title": "Programming & Software Engineering",
+      "disciplineId": "computer-science",
+      "summary": "Languages, data structures/algorithms, web/3D frontends, and backend/distributed systems.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-cs-frontend-webgl-pwa",
+      "title": "Component UI, WebGL/Three.js Graphics & Client-Side PWA Caching",
+      "disciplineId": "computer-science",
+      "summary": "Interactive 3D rendering, responsive UI state, and offline-capable web apps.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "leaf-cs-backend-api-db",
+      "title": "APIs, Relational/Graph Storage, Auth, Caching & Background Jobs",
+      "disciplineId": "computer-science",
+      "summary": "Server endpoints, database schemas, rate limiting, and scheduled workers.",
+      "difficulty": "intermediate",
+      "resources": [
+        {
+          "id": "res-cs-01",
+          "title": "roadmap.sh — Backend Developer Roadmap",
+          "url": "https://roadmap.sh/backend",
+          "type": "interactive",
+          "difficulty": "beginner",
+          "status": "approved",
+          "upvotes": 67
+        }
+      ]
+    },
+    {
+      "id": "sub-cs-theory-sec-sys",
+      "title": "Theory, Security & Systems",
+      "disciplineId": "computer-science",
+      "summary": "Automata, complexity, OS/networking, concurrency, and cryptography.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-cs-algorithms-complexity",
+      "title": "Data Structures, Graph Algorithms, Complexity & Concurrency",
+      "disciplineId": "computer-science",
+      "summary": "Traversal algorithms, asymptotic bounds, and parallel/concurrent execution.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "sub-cs-ai-quantum-comp",
+      "title": "AI, Data & Quantum Computing",
+      "disciplineId": "computer-science",
+      "summary": "Machine learning, reinforcement learning, quantum circuits, and FPGA pulse control.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-cs-rl-quantum-control",
+      "title": "Reinforcement Learning, Quantum Circuits & FPGA Control Pipelines",
+      "disciplineId": "computer-science",
+      "summary": "Policy/value control learning and low-latency hardware control of quantum processors.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "sub-phil-epistemology-logic",
+      "title": "Epistemology & Logic",
+      "disciplineId": "philosophy",
+      "summary": "Justification, skepticism, formal/philosophical logic, and modal reasoning.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-phil-logic-epistemology",
+      "title": "Formal Logic, Belief/Justification & Bayesian Epistemology",
+      "disciplineId": "philosophy",
+      "summary": "Deductive systems, epistemic norms, and probabilistic belief updating.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "sub-phil-metaphysics-mind",
+      "title": "Metaphysics & Mind",
+      "disciplineId": "philosophy",
+      "summary": "Ontology, causality, free will, and philosophy of mind/consciousness.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-phil-causality-mind",
+      "title": "Causality, Counterfactuals, Physicalism & Consciousness",
+      "disciplineId": "philosophy",
+      "summary": "Causal models, mental states, and theories of consciousness.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "sub-phil-sci-tech",
+      "title": "Philosophy of Science & Technology",
+      "disciplineId": "philosophy",
+      "summary": "Scientific method, foundations of quantum mechanics, and ethics of AI/technology.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-phil-qm-foundations-ai-ethics",
+      "title": "Measurement Problem, Bell Non-Locality & AI/Tech Ethics",
+      "disciplineId": "philosophy",
+      "summary": "Interpretations of quantum mechanics alongside governance and ethical impacts of technology.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "sub-chem-phys-quantum",
+      "title": "Physical & Quantum Chemistry",
+      "disciplineId": "chemistry",
+      "summary": "Chemical thermodynamics/kinetics, electronic structure/DFT, and spectroscopy.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-chem-dft-spectroscopy",
+      "title": "Thermodynamics, Molecular Orbitals/DFT & Spectroscopy (IR, NMR, XPS)",
+      "disciplineId": "chemistry",
+      "summary": "Equilibrium, quantum electronic methods, and vibrational/magnetic/surface spectra.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "sub-chem-org-inorg-mat",
+      "title": "Organic, Inorganic & Materials Chemistry",
+      "disciplineId": "chemistry",
+      "summary": "Synthesis, coordination/organometallic chemistry, nanomaterials, and solid-state materials.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-chem-nanomaterials-catalysis",
+      "title": "Organic Synthesis, Coordination Complexes, Nanomaterials & Catalysis",
+      "disciplineId": "chemistry",
+      "summary": "Molecular design, 2D/nanoscale structures, and catalytic reaction pathways.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "sub-chem-anal-biochem",
+      "title": "Analytical & Biochemistry",
+      "disciplineId": "chemistry",
+      "summary": "Electrochemistry, chromatography/mass spec, proteins, nucleic acids, and metabolism.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-chem-anal-biochem-core",
+      "title": "Analytical Instrumentation, Chromatography & Biomolecular Pathways",
+      "disciplineId": "chemistry",
+      "summary": "Chemical separation/detection and biomolecular structure and signaling.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "sub-bio-cell-mol",
+      "title": "Cellular & Molecular Biology",
+      "disciplineId": "biology",
+      "summary": "Organelles, membrane transport, gene expression/CRISPR, and metabolism.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-bio-gene-expression-metab",
+      "title": "Gene Expression, CRISPR, Protein Folding & Metabolic Pathways",
+      "disciplineId": "biology",
+      "summary": "Transcription/translation regulation, genome editing, and cellular bioenergetics.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "sub-bio-phys-neuro",
+      "title": "Physiology & Neuroscience",
+      "disciplineId": "biology",
+      "summary": "Homeostasis, immunology, action potentials, synaptic plasticity, and sensory/motor circuits.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-bio-neural-circuits-plasticity",
+      "title": "Action Potentials, Synaptic Plasticity & Sensory-Motor Circuits",
+      "disciplineId": "biology",
+      "summary": "Neural excitability, learning rules, and sensorimotor feedback loops.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "sub-bio-eco-evo-sys",
+      "title": "Ecology, Evolution & Systems Biology",
+      "disciplineId": "biology",
+      "summary": "Population genetics, phylogenetics, ecosystems, gene networks, and synthetic biology.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-bio-evo-systems-bio",
+      "title": "Population Genetics, Ecosystems & Gene Regulatory/Synthetic Circuits",
+      "disciplineId": "biology",
+      "summary": "Evolutionary dynamics, ecological networks, and engineered biological circuits.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "sub-econ-micro-macro-game",
+      "title": "Microeconomics, Game Theory & Macroeconomics",
+      "disciplineId": "economics-social",
+      "summary": "Markets, strategic incentives, mechanism design, monetary/fiscal policy, and growth.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-econ-game-theory-mechanisms",
+      "title": "Strategic Games, Nash Equilibrium, Signaling & Mechanism Design",
+      "disciplineId": "economics-social",
+      "summary": "Incentive alignment, strategic equilibria, and rule design under private information.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "sub-econ-quant-behavioral",
+      "title": "Econometrics, Causal Inference & Behavioral Economics",
+      "disciplineId": "economics-social",
+      "summary": "RCTs, instrumental variables, diff-in-diff, prospect theory, and choice architecture.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-econ-causal-behavioral",
+      "title": "Causal Inference (IV, DiD, RCTs) & Bounded Rationality/Nudges",
+      "disciplineId": "economics-social",
+      "summary": "Identifying causal effects from observational/experimental data and human decision biases.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "sub-econ-soc-pol-inst",
+      "title": "Sociology, Political Economy & Institutions",
+      "disciplineId": "economics-social",
+      "summary": "Social networks, norms, collective action, governance, voting, and development.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-econ-networks-institutions",
+      "title": "Social Network Diffusion, Collective Action & Institutional Design",
+      "disciplineId": "economics-social",
+      "summary": "How information spreads in networks and how rules shape cooperation and governance.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "sub-eng-elec-ctrl-sig",
+      "title": "Electrical, Control & Signal Engineering",
+      "disciplineId": "engineering",
+      "summary": "Circuits, FPGAs, PID/state-space/Kalman control, RF/DSP, and low-noise instrumentation.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-eng-feedback-kalman-rf",
+      "title": "PID & State-Space Control, Kalman Estimation, DSP & Cryogenic/RF Readout",
+      "disciplineId": "engineering",
+      "summary": "Closed-loop stability, state estimation, signal filtering, and low-noise hardware measurement.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "sub-eng-mech-mat-therm",
+      "title": "Mechanical, Materials & Thermal Engineering",
+      "disciplineId": "engineering",
+      "summary": "Mechanics of materials, FEA, heat transfer, fluid dynamics, fabrication, and CAD.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-eng-thermo-fluids-fab",
+      "title": "Stress/FEA, Heat Transfer, Fluid Dynamics & Lithography/CAD Prototyping",
+      "disciplineId": "engineering",
+      "summary": "Structural/thermal/fluid modeling and physical device fabrication.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "sub-eng-sys-robotics",
+      "title": "Systems Engineering & Robotics",
+      "disciplineId": "engineering",
+      "summary": "System architecture, reliability/FMEA, optimization, kinematics, sensor fusion, and SLAM.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-eng-robotics-slam-reliability",
+      "title": "Kinematics, Sensor Fusion/SLAM, Reliability (FMEA) & Optimization",
+      "disciplineId": "engineering",
+      "summary": "Autonomous actuation, localization/mapping, fault resilience, and trade-off optimization.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "sub-art-visual-comp-typo",
+      "title": "Visual Fundamentals, Composition & Typography",
+      "disciplineId": "art-design",
+      "summary": "Color/contrast, perspective/composition, type anatomy, hierarchy, and editorial grids.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-art-color-typo-grids",
+      "title": "Color Harmony & Contrast, Spatial Composition & Editorial Typography/Grids",
+      "disciplineId": "art-design",
+      "summary": "Perceptual balance, readability, and structured layout systems.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "sub-art-interactive-3d-sound",
+      "title": "Interactive, Spatial & Media Design",
+      "disciplineId": "art-design",
+      "summary": "UI/UX systems, 3D modeling/PBR materials/lighting, motion curves, sound, and shaders.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-art-3d-pbr-ux-shaders",
+      "title": "UI/UX & Design Tokens, 3D PBR/Lighting, Motion & Interactive Shaders",
+      "disciplineId": "art-design",
+      "summary": "Usable interfaces, physically based 3D shading, motion timing, and generative visuals.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "sub-art-history-criticism",
+      "title": "Art History & Design Criticism",
+      "disciplineId": "art-design",
+      "summary": "Art/design movements, aesthetics, semiotics, and critical evaluation.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "leaf-art-movements-aesthetics-semiotics",
+      "title": "Modernism/Bauhaus to Digital Art, Aesthetics & Visual Semiotics",
+      "disciplineId": "art-design",
+      "summary": "Historical movements, aesthetic judgment, and how signs communicate meaning.",
+      "difficulty": "intermediate",
       "resources": []
     }
   ],
   "edges": [
-    { "source": "math-calculus", "target": "math-diff-eq", "relation": "prerequisite" },
-    { "source": "math-linear-algebra", "target": "math-diff-eq", "relation": "prerequisite" },
-    { "source": "math-calculus", "target": "math-complex-analysis", "relation": "prerequisite" },
-    { "source": "math-calculus", "target": "math-probability", "relation": "prerequisite" },
-    { "source": "math-complex-analysis", "target": "math-fourier", "relation": "prerequisite" },
-    { "source": "math-diff-eq", "target": "math-fourier", "relation": "prerequisite" },
-    { "source": "math-diff-eq", "target": "math-control-theory", "relation": "prerequisite" },
-    { "source": "math-linear-algebra", "target": "math-control-theory", "relation": "prerequisite" },
-    { "source": "math-fourier", "target": "math-control-theory", "relation": "prerequisite" },
-    { "source": "math-linear-algebra", "target": "math-optimization", "relation": "prerequisite" },
-    { "source": "math-calculus", "target": "math-optimization", "relation": "prerequisite" },
-
-    { "source": "math-calculus", "target": "phys-classical", "relation": "prerequisite" },
-    { "source": "phys-classical", "target": "phys-em", "relation": "prerequisite" },
-    { "source": "math-diff-eq", "target": "phys-em", "relation": "prerequisite" },
-    { "source": "math-linear-algebra", "target": "phys-qm", "relation": "prerequisite" },
-    { "source": "phys-classical", "target": "phys-qm", "relation": "related" },
-
-    { "source": "phys-qm", "target": "phys-open-quantum", "relation": "prerequisite" },
-    { "source": "math-probability", "target": "phys-open-quantum", "relation": "prerequisite" },
-    { "source": "phys-em", "target": "phys-superconducting-circuits", "relation": "prerequisite" },
-    { "source": "phys-qm", "target": "phys-superconducting-circuits", "relation": "prerequisite" },
-    { "source": "phys-superconducting-circuits", "target": "phys-circuit-qed", "relation": "prerequisite" },
-    { "source": "phys-circuit-qed", "target": "phys-transmon", "relation": "prerequisite" },
-    { "source": "phys-open-quantum", "target": "phys-quantum-measurement", "relation": "prerequisite" },
-    { "source": "phys-circuit-qed", "target": "phys-dispersive-readout", "relation": "prerequisite" },
-    { "source": "phys-quantum-measurement", "target": "phys-dispersive-readout", "relation": "prerequisite" },
-    { "source": "phys-quantum-measurement", "target": "phys-quantum-trajectories", "relation": "prerequisite" },
-    { "source": "math-probability", "target": "phys-quantum-trajectories", "relation": "prerequisite" },
-    { "source": "phys-qm", "target": "phys-optimal-control", "relation": "prerequisite" },
-    { "source": "math-optimization", "target": "phys-optimal-control", "relation": "prerequisite" },
-    { "source": "phys-open-quantum", "target": "phys-dynamical-decoupling", "relation": "prerequisite" },
-    { "source": "phys-dispersive-readout", "target": "phys-quantum-feedback", "relation": "prerequisite" },
-    { "source": "phys-quantum-trajectories", "target": "phys-quantum-feedback", "relation": "prerequisite" },
-    { "source": "math-control-theory", "target": "phys-quantum-feedback", "relation": "prerequisite" },
-    { "source": "phys-transmon", "target": "phys-quantum-feedback", "relation": "related" },
-    { "source": "cs-fpga-dsp", "target": "phys-quantum-feedback", "relation": "related" },
-
-    { "source": "cs-programming", "target": "cs-data-structures", "relation": "prerequisite" },
-    { "source": "cs-data-structures", "target": "cs-algorithms", "relation": "prerequisite" },
-    { "source": "cs-programming", "target": "cs-architecture", "relation": "prerequisite" },
-    { "source": "cs-architecture", "target": "cs-fpga-dsp", "relation": "prerequisite" },
-    { "source": "math-fourier", "target": "cs-fpga-dsp", "relation": "prerequisite" },
-    { "source": "cs-architecture", "target": "cs-os", "relation": "prerequisite" },
-    { "source": "cs-os", "target": "cs-networking", "relation": "prerequisite" },
-    { "source": "cs-data-structures", "target": "cs-databases", "relation": "prerequisite" },
-    { "source": "cs-programming", "target": "cs-web-fundamentals", "relation": "prerequisite" },
-    { "source": "cs-web-fundamentals", "target": "cs-backend-apis", "relation": "prerequisite" },
-    { "source": "cs-networking", "target": "cs-backend-apis", "relation": "prerequisite" },
-    { "source": "cs-databases", "target": "cs-backend-apis", "relation": "prerequisite" },
-    { "source": "cs-backend-apis", "target": "cs-distributed-systems", "relation": "prerequisite" },
-    { "source": "cs-algorithms", "target": "cs-distributed-systems", "relation": "related" }
+    { "source": "sub-phys-classical-em", "target": "top-phys-classical-mechanics", "relation": "prerequisite", "weight": 0.9 },
+    { "source": "top-phys-classical-mechanics", "target": "leaf-phys-action-euler-lagrange", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-phys-classical-em", "target": "top-phys-electrodynamics", "relation": "prerequisite", "weight": 0.9 },
+    { "source": "top-phys-electrodynamics", "target": "leaf-phys-maxwell-waves", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-phys-quantum-info", "target": "top-phys-qm-foundations", "relation": "prerequisite", "weight": 0.9 },
+    { "source": "top-phys-qm-foundations", "target": "leaf-phys-hilbert-evolution", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-phys-quantum-info", "target": "top-phys-open-quantum", "relation": "prerequisite", "weight": 0.9 },
+    { "source": "top-phys-open-quantum", "target": "leaf-phys-lindblad-master", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "top-phys-open-quantum", "target": "leaf-phys-quantum-trajectories-sme", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-phys-quantum-info", "target": "top-phys-quantum-feedback-control", "relation": "prerequisite", "weight": 1.0 },
+    { "source": "top-phys-quantum-feedback-control", "target": "leaf-phys-measurement-feedback", "relation": "prerequisite", "weight": 0.9 },
+    { "source": "top-phys-quantum-feedback-control", "target": "leaf-phys-coherent-feedback", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-phys-condensed-matter", "target": "leaf-phys-2d-materials-transport", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-phys-condensed-matter", "target": "leaf-phys-surface-probe", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-phys-stat-rel-qft", "target": "leaf-phys-stat-mech-qft", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-math-foundations", "target": "leaf-math-logic-graphs", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-math-analysis-de", "target": "leaf-math-stochastic-ito", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-math-algebra-geometry", "target": "leaf-math-linear-algebra-spectral", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-math-prob-opt", "target": "leaf-math-estimation-optimal-control", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-cs-prog-eng", "target": "leaf-cs-frontend-webgl-pwa", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-cs-prog-eng", "target": "leaf-cs-backend-api-db", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-cs-theory-sec-sys", "target": "leaf-cs-algorithms-complexity", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-cs-ai-quantum-comp", "target": "leaf-cs-rl-quantum-control", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-phil-epistemology-logic", "target": "leaf-phil-logic-epistemology", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-phil-metaphysics-mind", "target": "leaf-phil-causality-mind", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-phil-sci-tech", "target": "leaf-phil-qm-foundations-ai-ethics", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-chem-phys-quantum", "target": "leaf-chem-dft-spectroscopy", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-chem-org-inorg-mat", "target": "leaf-chem-nanomaterials-catalysis", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-chem-anal-biochem", "target": "leaf-chem-anal-biochem-core", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-bio-cell-mol", "target": "leaf-bio-gene-expression-metab", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-bio-phys-neuro", "target": "leaf-bio-neural-circuits-plasticity", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-bio-eco-evo-sys", "target": "leaf-bio-evo-systems-bio", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-econ-micro-macro-game", "target": "leaf-econ-game-theory-mechanisms", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-econ-quant-behavioral", "target": "leaf-econ-causal-behavioral", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-econ-soc-pol-inst", "target": "leaf-econ-networks-institutions", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-eng-elec-ctrl-sig", "target": "leaf-eng-feedback-kalman-rf", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-eng-mech-mat-therm", "target": "leaf-eng-thermo-fluids-fab", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-eng-sys-robotics", "target": "leaf-eng-robotics-slam-reliability", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-art-visual-comp-typo", "target": "leaf-art-color-typo-grids", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-art-visual-comp-typo", "target": "sub-art-interactive-3d-sound", "relation": "related", "weight": 0.6 },
+    { "source": "sub-art-interactive-3d-sound", "target": "leaf-art-3d-pbr-ux-shaders", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "sub-art-history-criticism", "target": "leaf-art-movements-aesthetics-semiotics", "relation": "prerequisite", "weight": 0.8 },
+    { "source": "leaf-math-linear-algebra-spectral", "target": "leaf-phys-hilbert-evolution", "relation": "prerequisite", "weight": 1.0 },
+    { "source": "leaf-phys-hilbert-evolution", "target": "leaf-phys-lindblad-master", "relation": "prerequisite", "weight": 0.9 },
+    { "source": "leaf-math-stochastic-ito", "target": "leaf-phys-quantum-trajectories-sme", "relation": "prerequisite", "weight": 1.0 },
+    { "source": "leaf-phys-quantum-trajectories-sme", "target": "leaf-phys-measurement-feedback", "relation": "prerequisite", "weight": 1.0 },
+    { "source": "leaf-math-estimation-optimal-control", "target": "leaf-eng-feedback-kalman-rf", "relation": "prerequisite", "weight": 0.9 },
+    { "source": "leaf-eng-feedback-kalman-rf", "target": "leaf-phys-measurement-feedback", "relation": "related", "weight": 0.8 },
+    { "source": "leaf-cs-rl-quantum-control", "target": "top-phys-quantum-feedback-control", "relation": "related", "weight": 0.8 },
+    { "source": "leaf-phys-hilbert-evolution", "target": "leaf-phil-qm-foundations-ai-ethics", "relation": "related", "weight": 0.7 },
+    { "source": "leaf-chem-dft-spectroscopy", "target": "leaf-phys-surface-probe", "relation": "related", "weight": 0.8 },
+    { "source": "leaf-art-3d-pbr-ux-shaders", "target": "leaf-cs-frontend-webgl-pwa", "relation": "related", "weight": 0.8 },
+    { "source": "leaf-bio-neural-circuits-plasticity", "target": "leaf-eng-robotics-slam-reliability", "relation": "related", "weight": 0.6 },
+    { "source": "leaf-econ-game-theory-mechanisms", "target": "leaf-econ-networks-institutions", "relation": "related", "weight": 0.7 }
   ]
 }
