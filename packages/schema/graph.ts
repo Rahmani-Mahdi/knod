@@ -21,9 +21,11 @@ export const ResourceSchema = z.object({
   title: z.string().min(1),
   url: z.string().url("Resource URL must be a valid http/https URL"),
   type: ResourceTypeSchema,
+  difficulty: z.enum(["beginner", "intermediate", "advanced"]).optional(),
   status: ResourceStatusSchema.default("approved"),
   upvotes: z.number().int().min(0).default(0),
 });
+
 
 export const DisciplineSchema = z.object({
   id: z.string().min(1),

@@ -1,5 +1,6 @@
 "use client";
 
+import NodeDetailDrawer from "@/components/NodeDetailDrawer";
 import React, { useCallback, useEffect, useState } from "react";
 import seedData from "@/data/seed.json";
 import { KnowledgeGraphBundleSchema } from "@/packages/schema/graph";
@@ -180,7 +181,9 @@ export default function HomePage() {
           bundle={validatedBundle}
           direction="upward"
           selectedNodeId={selectedNodeId}
+          expandedTopics={expandedTopics}
           onSelectNode={handleSelectAndFocus}
+          onResetView={handleResetView}
         />
       )}
 
@@ -189,7 +192,9 @@ export default function HomePage() {
           bundle={validatedBundle}
           direction="downward"
           selectedNodeId={selectedNodeId}
+          expandedTopics={expandedTopics}
           onSelectNode={handleSelectAndFocus}
+          onResetView={handleResetView}
         />
       )}
 
@@ -202,6 +207,13 @@ export default function HomePage() {
           onSelectNode={handleSelectAndFocus}
         />
       )}
+      {/* Node Detail Slide-Over Drawer */}
+      <NodeDetailDrawer
+        bundle={validatedBundle}
+        selectedNodeId={selectedNodeId}
+        onSelectNode={handleSelectAndFocus}
+        onClose={() => setSelectedNodeId(null)}
+      />
     </main>
   );
 }

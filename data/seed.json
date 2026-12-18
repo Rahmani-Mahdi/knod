@@ -386,7 +386,8 @@
     { "source": "phys-classical", "target": "phys-em", "relation": "prerequisite" },
     { "source": "math-diff-eq", "target": "phys-em", "relation": "prerequisite" },
     { "source": "math-linear-algebra", "target": "phys-qm", "relation": "prerequisite" },
-    { "source": "phys-classical", "target": "phys-qm", "relation": "prerequisite" },
+    { "source": "phys-classical", "target": "phys-qm", "relation": "related" },
+
     { "source": "phys-qm", "target": "phys-open-quantum", "relation": "prerequisite" },
     { "source": "math-probability", "target": "phys-open-quantum", "relation": "prerequisite" },
     { "source": "phys-em", "target": "phys-superconducting-circuits", "relation": "prerequisite" },

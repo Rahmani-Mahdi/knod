@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useMemo } from "react";
-import type { KnowledgeGraphBundle } from "@/packages/schema/graph";
+import React, { useEffect, useMemo, useState } from "react";
+import type { KnowledgeGraphBundle, GraphNode } from "@/packages/schema/graph";
 
 interface OutlineListViewProps {
   bundle: KnowledgeGraphBundle;
@@ -11,6 +11,12 @@ interface OutlineListViewProps {
   onSelectNode: (nodeId: string) => void;
 }
 
+const LEVELS: { id: GraphNode["difficulty"]; label: string }[] = [
+  { id: "beginner", label: "Foundations (Beginner)" },
+  { id: "intermediate", label: "Intermediate" },
+  { id: "advanced", label: "Advanced" },
+];
+
 export default function OutlineListView({
   bundle,
   selectedNodeId,
@@ -18,29 +24,37 @@ export default function OutlineListView({
   onToggleField,
   onSelectNode,
 }: OutlineListViewProps) {
+  // Track which intermediate/advanced level sections are expanded (key: `${discId}:${level}`)
+  const [openLevels, setOpenLevels] = useState<Set<string>>(new Set());
+
   const nodeMap = useMemo(
     () => new Map(bundle.nodes.map((n) => [n.id, n])),
     [bundle.nodes]
   );
 
-  const prereqsByNode = useMemo(() => {
-    const map = new Map<string, string[]>();
-    for (const e of bundle.edges) {
-      if (e.relation === "prerequisite") {
-        if (!map.has(e.target)) map.set(e.target, []);
-        map.get(e.target)!.push(e.source);
-      }
-    }
-    return map;
-  }, [bundle.edges]);
-
+  // Auto-open the level containing the selected node (e.g., from Search)
   useEffect(() => {
     if (!selectedNodeId) return;
-    const el = document.getElementById(`list-node-${selectedNodeId}`);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    const node = nodeMap.get(selectedNodeId);
+    if (node && node.difficulty !== "beginner") {
+      setOpenLevels((prev) => {
+        const next = new Set(prev);
+        next.add(`${node.disciplineId}:${node.difficulty}`);
+        return next;
+      });
     }
-  }, [selectedNodeId]);
+    const el = document.getElementById(`list-node-${selectedNodeId}`);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [selectedNodeId, nodeMap]);
+
+  const toggleLevel = (key: string) => {
+    setOpenLevels((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  };
 
   return (
     <div
@@ -52,7 +66,7 @@ export default function OutlineListView({
           const discNodes = bundle.nodes.filter(
             (n) => n.disciplineId === disc.id
           );
-          const isOpen =
+          const isFieldOpen =
             expandedFields.size === 0 || expandedFields.has(disc.id);
 
           return (
@@ -90,80 +104,85 @@ export default function OutlineListView({
                   className="shrink-0 text-xs font-medium"
                   style={{ color: "var(--ink-muted)" }}
                 >
-                  {discNodes.length} topics {isOpen ? "▾" : "▸"}
+                  {discNodes.length} topics {isFieldOpen ? "▾" : "▸"}
                 </span>
               </button>
 
-              {isOpen && (
+              {isFieldOpen && (
                 <div
-                  className="divide-y border-t"
+                  className="space-y-3 border-t p-4"
                   style={{ borderColor: "var(--border-subtle)" }}
                 >
-                  {discNodes.map((node) => {
-                    const isSelected = selectedNodeId === node.id;
-                    const prereqs = prereqsByNode.get(node.id) ?? [];
+                  {LEVELS.map((level) => {
+                    const levelNodes = discNodes.filter(
+                      (n) => n.difficulty === level.id
+                    );
+                    if (levelNodes.length === 0) return null;
+
+                    const levelKey = `${disc.id}:${level.id}`;
+                    const isLevelOpen =
+                      level.id === "beginner" || openLevels.has(levelKey);
 
                     return (
                       <div
-                        key={node.id}
-                        id={`list-node-${node.id}`}
-                        onClick={() => onSelectNode(node.id)}
-                        className="cursor-pointer px-4 py-3 transition"
+                        key={level.id}
+                        className="overflow-hidden rounded-lg border"
                         style={{
-                          backgroundColor: isSelected
-                            ? "var(--bg-canvas)"
-                            : "transparent",
-                          borderLeft: isSelected
-                            ? `3px solid ${disc.color}`
-                            : "3px solid transparent",
+                          backgroundColor: "var(--bg-canvas)",
+                          borderColor: "var(--border-subtle)",
                         }}
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h3 className="text-sm font-semibold">
-                            {node.title}
-                          </h3>
-                          <span
-                            className="rounded-md border px-2 py-0.5 text-[11px] capitalize"
-                            style={{
-                              borderColor: "var(--border-subtle)",
-                              color: "var(--ink-muted)",
-                            }}
-                          >
-                            {node.difficulty}
-                          </span>
-                        </div>
-                        <p
-                          className="mt-1 text-xs leading-relaxed"
+                        <button
+                          type="button"
+                          onClick={() =>
+                            level.id !== "beginner" && toggleLevel(levelKey)
+                          }
+                          className="flex w-full items-center justify-between px-3.5 py-2 text-left text-xs font-semibold uppercase tracking-wider"
                           style={{ color: "var(--ink-muted)" }}
                         >
-                          {node.summary}
-                        </p>
+                          <span>
+                            {level.label} ({levelNodes.length})
+                          </span>
+                          {level.id !== "beginner" && (
+                            <span>{isLevelOpen ? "Hide ▾" : "Show ▸"}</span>
+                          )}
+                        </button>
 
-                        {prereqs.length > 0 && (
-                          <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                            <span
-                              className="text-[11px]"
-                              style={{ color: "var(--ink-muted)" }}
-                            >
-                              Prerequisites:
-                            </span>
-                            {prereqs.map((pid) => (
-                              <button
-                                key={pid}
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  onSelectNode(pid);
-                                }}
-                                className="rounded-md border px-2 py-0.5 text-[11px] transition hover:opacity-80"
-                                style={{
-                                  backgroundColor: "var(--surface)",
-                                  borderColor: "var(--border-subtle)",
-                                }}
-                              >
-                                {nodeMap.get(pid)?.title ?? pid}
-                              </button>
-                            ))}
+                        {isLevelOpen && (
+                          <div
+                            className="divide-y border-t"
+                            style={{ borderColor: "var(--border-subtle)" }}
+                          >
+                            {levelNodes.map((node) => {
+                              const isSelected = selectedNodeId === node.id;
+                              return (
+                                <button
+                                  key={node.id}
+                                  id={`list-node-${node.id}`}
+                                  type="button"
+                                  onClick={() => onSelectNode(node.id)}
+                                  className="block w-full px-3.5 py-2.5 text-left transition hover:opacity-85"
+                                  style={{
+                                    borderLeft: isSelected
+                                      ? `3px solid ${disc.color}`
+                                      : "3px solid transparent",
+                                    backgroundColor: isSelected
+                                      ? "var(--surface)"
+                                      : "transparent",
+                                  }}
+                                >
+                                  <div className="text-sm font-medium">
+                                    {node.title}
+                                  </div>
+                                  <p
+                                    className="mt-0.5 text-xs"
+                                    style={{ color: "var(--ink-muted)" }}
+                                  >
+                                    {node.summary}
+                                  </p>
+                                </button>
+                              );
+                            })}
                           </div>
                         )}
                       </div>
