@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useCallback, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import type { KnowledgeGraphBundle } from "@/packages/schema/graph";
 
-// react-force-graph-3d relies on browser WebGL, so disable SSR
 const ForceGraph3D = dynamic(() => import("react-force-graph-3d"), {
   ssr: false,
 });
@@ -33,34 +32,39 @@ interface RenderLink {
 interface KnowledgeGraph3DProps {
   bundle: KnowledgeGraphBundle;
   theme: ThemeMode;
+  selectedNodeId: string | null;
+  expandedFields: Set<string>;
+  expandedTopics: Set<string>;
   onSelectNode: (nodeId: string | null) => void;
+  onExpandField: (disciplineId: string) => void;
+  onExpandTopic: (topicId: string) => void;
+  onResetView: () => void;
 }
 
 export default function KnowledgeGraph3D({
   bundle,
   theme,
+  selectedNodeId,
+  expandedFields,
+  expandedTopics,
   onSelectNode,
+  onExpandField,
+  onExpandTopic,
+  onResetView,
 }: KnowledgeGraph3DProps) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const fgRef = useRef<any>(null);
-
-  // Track which disciplines and topic nodes have been progressively expanded
-  const [expandedFields, setExpandedFields] = useState<Set<string>>(new Set());
-  const [expandedTopics, setExpandedTopics] = useState<Set<string>>(new Set());
-  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   const disciplineMap = useMemo(() => {
     return new Map(bundle.disciplines.map((d) => [d.id, d]));
   }, [bundle.disciplines]);
 
-  // Build the progressively revealed graph data
   const graphData = useMemo(() => {
     const nodes: RenderNode[] = [];
     const links: RenderLink[] = [];
     const visibleNodeIds = new Set<string>();
 
-    // 1. Always render top-level discipline ("field") nodes
     for (const d of bundle.disciplines) {
       const fieldId = `field:${d.id}`;
       nodes.push({
@@ -75,7 +79,6 @@ export default function KnowledgeGraph3D({
       visibleNodeIds.add(fieldId);
     }
 
-    // 2. Add cross-discipline links so related fields pull closer together
     const fieldPairs = new Set<string>();
     const nodeToDiscipline = new Map(
       bundle.nodes.map((n) => [n.id, n.disciplineId])
@@ -96,29 +99,23 @@ export default function KnowledgeGraph3D({
       }
     }
 
-    // 3. Determine which topic nodes are currently revealed
     const revealedTopicIds = new Set<string>();
-
-    // When a discipline is expanded, reveal its beginner/entry topics first
     for (const node of bundle.nodes) {
       if (expandedFields.has(node.disciplineId)) {
         if (node.difficulty === "beginner" || node.difficulty === "intermediate") {
           revealedTopicIds.add(node.id);
         }
       }
+      if (expandedTopics.has(node.id) || selectedNodeId === node.id) {
+        revealedTopicIds.add(node.id);
+      }
     }
 
-    // When a topic is clicked/expanded, reveal all its direct neighbors
     for (const edge of bundle.edges) {
-      if (expandedTopics.has(edge.source)) {
-        revealedTopicIds.add(edge.target);
-      }
-      if (expandedTopics.has(edge.target)) {
-        revealedTopicIds.add(edge.source);
-      }
+      if (expandedTopics.has(edge.source)) revealedTopicIds.add(edge.target);
+      if (expandedTopics.has(edge.target)) revealedTopicIds.add(edge.source);
     }
 
-    // 4. Add revealed topic nodes and connect them to their parent discipline
     for (const node of bundle.nodes) {
       if (!revealedTopicIds.has(node.id)) continue;
       const disc = disciplineMap.get(node.disciplineId);
@@ -133,7 +130,6 @@ export default function KnowledgeGraph3D({
       });
       visibleNodeIds.add(node.id);
 
-      // Anchor topic to its discipline cluster
       links.push({
         source: `field:${node.disciplineId}`,
         target: node.id,
@@ -141,7 +137,6 @@ export default function KnowledgeGraph3D({
       });
     }
 
-    // 5. Add edges between visible topic nodes
     for (const edge of bundle.edges) {
       if (visibleNodeIds.has(edge.source) && visibleNodeIds.has(edge.target)) {
         links.push({
@@ -153,10 +148,28 @@ export default function KnowledgeGraph3D({
     }
 
     return { nodes, links };
-  }, [bundle, disciplineMap, expandedFields, expandedTopics]);
+  }, [bundle, disciplineMap, expandedFields, expandedTopics, selectedNodeId]);
 
-  // Compute direct neighbors of the selected or hovered node for highlighting
-  const activeId = hoveredId ?? selectedId;
+  // Focus camera when selectedNodeId changes (e.g., from SearchBar)
+  useEffect(() => {
+    if (!selectedNodeId || !fgRef.current) return;
+    const target = graphData.nodes.find((n) => n.id === selectedNodeId);
+    if (target && target.x !== undefined && target.y !== undefined && target.z !== undefined) {
+      const distance = target.kind === "field" ? 180 : 120;
+      const distRatio = 1 + distance / Math.hypot(target.x, target.y, target.z || 1);
+      fgRef.current.cameraPosition(
+        {
+          x: target.x * distRatio,
+          y: target.y * distRatio,
+          z: target.z * distRatio,
+        },
+        { x: target.x, y: target.y, z: target.z },
+        800
+      );
+    }
+  }, [selectedNodeId, graphData.nodes]);
+
+  const activeId = hoveredId ?? selectedNodeId;
   const highlightNeighbors = useMemo(() => {
     const set = new Set<string>();
     if (!activeId) return set;
@@ -170,29 +183,17 @@ export default function KnowledgeGraph3D({
     return set;
   }, [activeId, graphData.links]);
 
-  // Smooth camera zoom to clicked node + progressive reveal
   const handleNodeClick = useCallback(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (nodeObj: any) => {
       const node = nodeObj as RenderNode;
-      setSelectedId(node.id);
       onSelectNode(node.id);
-
       if (node.kind === "field") {
-        setExpandedFields((prev) => {
-          const next = new Set(prev);
-          next.add(node.disciplineId);
-          return next;
-        });
+        onExpandField(node.disciplineId);
       } else {
-        setExpandedTopics((prev) => {
-          const next = new Set(prev);
-          next.add(node.id);
-          return next;
-        });
+        onExpandTopic(node.id);
       }
 
-      // Animate camera toward the clicked node
       if (fgRef.current && node.x !== undefined && node.y !== undefined && node.z !== undefined) {
         const distance = node.kind === "field" ? 180 : 120;
         const distRatio = 1 + distance / Math.hypot(node.x, node.y, node.z || 1);
@@ -207,19 +208,15 @@ export default function KnowledgeGraph3D({
         );
       }
     },
-    [onSelectNode]
+    [onSelectNode, onExpandField, onExpandTopic]
   );
 
-  // Reset to Macro View & zoom out
   const handleReset = useCallback(() => {
-    setExpandedFields(new Set());
-    setExpandedTopics(new Set());
-    setSelectedId(null);
-    onSelectNode(null);
+    onResetView();
     if (fgRef.current) {
       fgRef.current.cameraPosition({ x: 0, y: 0, z: 320 }, { x: 0, y: 0, z: 0 }, 800);
     }
-  }, [onSelectNode]);
+  }, [onResetView]);
 
   const bgColor = theme === "cream" ? "#FAF7F0" : "#17181C";
   const baseLinkColor =
@@ -255,10 +252,9 @@ export default function KnowledgeGraph3D({
         linkColor={(link) => {
           const s = typeof link.source === "string" ? link.source : (link.source as RenderNode).id;
           const t = typeof link.target === "string" ? link.target : (link.target as RenderNode).id;
-          if (activeId && (s === activeId || t === activeId)) {
-            return activeLinkColor;
-          }
-          return baseLinkColor;
+          return activeId && (s === activeId || t === activeId)
+            ? activeLinkColor
+            : baseLinkColor;
         }}
         linkWidth={(link) => {
           const s = typeof link.source === "string" ? link.source : (link.source as RenderNode).id;
@@ -274,7 +270,6 @@ export default function KnowledgeGraph3D({
         onNodeHover={(n) => setHoveredId(n ? (n as RenderNode).id : null)}
       />
 
-      {/* Floating Reset / Zoom-Out Control */}
       <div className="pointer-events-auto fixed bottom-6 right-6 z-20 flex items-center gap-2">
         <button
           onClick={handleReset}
