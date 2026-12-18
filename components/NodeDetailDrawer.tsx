@@ -1,10 +1,10 @@
 "use client";
+
+import React, { useEffect, useMemo, useState } from "react";
 import {
   extractSubgraph,
   formatStudyPackMarkdown,
 } from "@/packages/schema/exporter";
-
-import React, { useEffect, useMemo, useState } from "react";
 import type {
   KnowledgeGraphBundle,
   GraphNode,
@@ -37,40 +37,10 @@ export default function NodeDetailDrawer({
     useState<DifficultyFilter>("all");
   const [downloadMenuOpen, setDownloadMenuOpen] = useState(false);
 
-const triggerDownload = (filename: string, content: string, mimeType: string) => {
-  const blob = new Blob([content], { type: mimeType });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-  setDownloadMenuOpen(false);
-};
-
-const handleDownloadJSON = () => {
-  if (!node) return;
-  const sub = extractSubgraph(bundle, node.id);
-  triggerDownload(
-    `knod-${node.id}.json`,
-    JSON.stringify(sub, null, 2),
-    "application/json"
-  );
-};
-
-const handleDownloadMarkdown = () => {
-  if (!node) return;
-  const sub = extractSubgraph(bundle, node.id);
-  const md = formatStudyPackMarkdown(sub, node.id);
-  triggerDownload(`knod-${node.id}.md`, md, "text/markdown;charset=utf-8");
-};
-
-
-  // Reset filter whenever the user switches to a different node
+  // Reset filter and menu whenever the user switches to a different node
   useEffect(() => {
     setDifficultyFilter("all");
+    setDownloadMenuOpen(false);
   }, [selectedNodeId]);
 
   // Close drawer on Escape key
@@ -149,13 +119,46 @@ const handleDownloadMarkdown = () => {
       groups.set(res.type, list);
     }
 
-    // Sort resources inside each format group by upvotes descending
     for (const list of groups.values()) {
       list.sort((a, b) => b.upvotes - a.upvotes);
     }
 
     return groups;
   }, [node, difficultyFilter]);
+
+  const triggerDownload = (
+    filename: string,
+    content: string,
+    mimeType: string
+  ) => {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    setDownloadMenuOpen(false);
+  };
+
+  const handleDownloadJSON = () => {
+    if (!node) return;
+    const sub = extractSubgraph(bundle, node.id);
+    triggerDownload(
+      `knod-${node.id}.json`,
+      JSON.stringify(sub, null, 2),
+      "application/json"
+    );
+  };
+
+  const handleDownloadMarkdown = () => {
+    if (!node) return;
+    const sub = extractSubgraph(bundle, node.id);
+    const md = formatStudyPackMarkdown(sub, node.id);
+    triggerDownload(`knod-${node.id}.md`, md, "text/markdown;charset=utf-8");
+  };
 
   // Only open for topic nodes (ignore top-level "field:*" clicks)
   if (!node) return null;
@@ -372,48 +375,66 @@ const handleDownloadMarkdown = () => {
                     {format}
                   </h4>
                   <div className="space-y-2">
-                    {items.map((res) => (
-                      <a
-                        key={res.id}
-                        href={res.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-sm transition hover:opacity-80"
-                        style={{
-                          backgroundColor: "var(--bg-canvas)",
-                          borderColor: "var(--border-subtle)",
-                        }}
-                      >
-                        <div className="min-w-0">
-                          <div className="truncate font-medium">
-                            {res.title}{" "}
-                            <span
-                              aria-hidden="true"
-                              className="text-xs"
-                              style={{ color: "var(--ink-muted)" }}
-                            >
-                              ↗
-                            </span>
-                          </div>
-                          <div
-                            className="truncate text-[11px]"
-                            style={{ color: "var(--ink-muted)" }}
-                          >
-                            {res.url}
-                          </div>
-                        </div>
-
-                        <span
-                          className="shrink-0 rounded-md border px-2 py-0.5 text-xs font-medium"
+                    {items.map((res) => {
+                      const isBroken = res.status === "broken";
+                      return (
+                        <a
+                          key={res.id}
+                          href={res.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-sm transition hover:opacity-80"
                           style={{
-                            borderColor: "var(--border-subtle)",
-                            color: "var(--ink-muted)",
+                            backgroundColor: "var(--bg-canvas)",
+                            borderColor: isBroken
+                              ? "#DC2626"
+                              : "var(--border-subtle)",
+                            opacity: isBroken ? 0.65 : 1,
                           }}
                         >
-                          ▲ {res.upvotes}
-                        </span>
-                      </a>
-                    ))}
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2">
+                              <span
+                                className={`truncate font-medium ${
+                                  isBroken ? "line-through" : ""
+                                }`}
+                              >
+                                {res.title}
+                              </span>
+                              {isBroken ? (
+                                <span className="shrink-0 rounded bg-red-600/15 px-1.5 py-0.5 text-[10px] font-semibold text-red-600">
+                                  Broken Link
+                                </span>
+                              ) : (
+                                <span
+                                  aria-hidden="true"
+                                  className="text-xs"
+                                  style={{ color: "var(--ink-muted)" }}
+                                >
+                                  ↗
+                                </span>
+                              )}
+                            </div>
+                            <div
+                              className="truncate text-[11px]"
+                              style={{ color: "var(--ink-muted)" }}
+                            >
+                              {res.url}
+                            </div>
+                          </div>
+
+                          <span
+                            className="shrink-0 rounded-md border px-2 py-0.5 text-xs font-medium"
+                            style={{
+                              borderColor: "var(--border-subtle)",
+                              color: "var(--ink-muted)",
+                            }}
+                          >
+                            ▲ {res.upvotes}
+                          </span>
+                        </a>
+                      );
+                    })}
                   </div>
                 </div>
               ))}
@@ -421,57 +442,66 @@ const handleDownloadMarkdown = () => {
           )}
         </section>
       </div>
-         {/* Footer: Download Offline Menu */}
-   <div
-     className="relative border-t px-5 py-3"
-     style={{ borderColor: "var(--border-subtle)" }}
-   >
-     <button
-       type="button"
-       onClick={() => setDownloadMenuOpen((prev) => !prev)}
-       className="flex w-full items-center justify-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition hover:opacity-85"
-       style={{
-         backgroundColor: "var(--ink-primary)",
-         color: "var(--bg-canvas)",
-         borderColor: "var(--border-subtle)",
-       }}
-     >
-       <span>⬇ Download Offline Study Pack</span>
-       <span>{downloadMenuOpen ? "▾" : "▴"}</span>
-     </button>
 
-     {downloadMenuOpen && (
-       <div
-         className="absolute bottom-full left-5 right-5 mb-2 overflow-hidden rounded-xl border shadow-lg"
-         style={{
-           backgroundColor: "var(--surface)",
-           borderColor: "var(--border-subtle)",
-         }}
-       >
-         <button
-           type="button"
-           onClick={handleDownloadJSON}
-           className="flex w-full flex-col border-b px-4 py-2.5 text-left transition hover:opacity-80"
-           style={{ borderColor: "var(--border-subtle)" }}
-         >
-           <span className="text-xs font-semibold">JSON Bundle (.json)</span>
-           <span className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
-             Valid KnowledgeGraphBundle for this topic branch
-           </span>
-         </button>
-         <button
-           type="button"
-           onClick={handleDownloadMarkdown}
-           className="flex w-full flex-col px-4 py-2.5 text-left transition hover:opacity-80"
-         >
-           <span className="text-xs font-semibold">Markdown Study Pack (.md)</span>
-           <span className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
-             Obsidian-ready notes, checklists & resource links
-           </span>
-         </button>
-       </div>
-     )}
-   </div>
+      {/* Footer: Download Offline Menu */}
+      <div
+        className="relative border-t px-5 py-3"
+        style={{ borderColor: "var(--border-subtle)" }}
+      >
+        <button
+          type="button"
+          onClick={() => setDownloadMenuOpen((prev) => !prev)}
+          className="flex w-full items-center justify-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition hover:opacity-85"
+          style={{
+            backgroundColor: "var(--ink-primary)",
+            color: "var(--bg-canvas)",
+            borderColor: "var(--border-subtle)",
+          }}
+        >
+          <span>⬇ Download Offline Study Pack</span>
+          <span>{downloadMenuOpen ? "▾" : "▴"}</span>
+        </button>
+
+        {downloadMenuOpen && (
+          <div
+            className="absolute bottom-full left-5 right-5 mb-2 overflow-hidden rounded-xl border shadow-lg"
+            style={{
+              backgroundColor: "var(--surface)",
+              borderColor: "var(--border-subtle)",
+            }}
+          >
+            <button
+              type="button"
+              onClick={handleDownloadJSON}
+              className="flex w-full flex-col border-b px-4 py-2.5 text-left transition hover:opacity-80"
+              style={{ borderColor: "var(--border-subtle)" }}
+            >
+              <span className="text-xs font-semibold">JSON Bundle (.json)</span>
+              <span
+                className="text-[11px]"
+                style={{ color: "var(--ink-muted)" }}
+              >
+                Valid KnowledgeGraphBundle for this topic branch
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadMarkdown}
+              className="flex w-full flex-col px-4 py-2.5 text-left transition hover:opacity-80"
+            >
+              <span className="text-xs font-semibold">
+                Markdown Study Pack (.md)
+              </span>
+              <span
+                className="text-[11px]"
+                style={{ color: "var(--ink-muted)" }}
+              >
+                Obsidian-ready notes, checklists & resource links
+              </span>
+            </button>
+          </div>
+        )}
+      </div>
     </aside>
   );
 }
