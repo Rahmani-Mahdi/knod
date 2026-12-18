@@ -47,6 +47,7 @@ export const GraphEdgeSchema = z.object({
   source: z.string().min(1),
   target: z.string().min(1),
   relation: z.enum(["prerequisite", "related"]).default("prerequisite"),
+  weight: z.number().min(0.1).max(1.0).optional(),
 });
 
 export const KnowledgeGraphBundleSchema = z

@@ -288,9 +288,13 @@ export default function SkillTree2D({
             const t = layout.posMap.get(edge.target);
             if (!s || !t) return null;
 
+            // Hide cross-discipline edges by default to prevent hairball clutter
+            const isCrossDiscipline =
+              s.node.disciplineId !== t.node.disciplineId;
             const isActive =
               selectedNodeId !== null &&
               (edge.source === selectedNodeId || edge.target === selectedNodeId);
+            if (isCrossDiscipline && !isActive) return null;
 
             const sx = s.x + NODE_W / 2;
             const sy = direction === "upward" ? s.y : s.y + NODE_H;

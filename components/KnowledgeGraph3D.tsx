@@ -192,16 +192,20 @@ export default function KnowledgeGraph3D({
       });
     }
 
-    // 5. Edges between visible topic nodes
-    for (const edge of bundle.edges) {
-      if (visibleNodeIds.has(edge.source) && visibleNodeIds.has(edge.target)) {
-        links.push({
-          source: edge.source,
-          target: edge.target,
-          relation: edge.relation,
-        });
-      }
-    }
+     // 5. Edges between visible topic nodes (keep main 3D view free of cross-discipline clutter)
+      for (const edge of bundle.edges) {
+        if (visibleNodeIds.has(edge.source) && visibleNodeIds.has(edge.target)) {
+          const d1 = nodeToDiscipline.get(edge.source);
+          const d2 = nodeToDiscipline.get(edge.target);
+          if (d1 === d2) {
+            links.push({
+              source: edge.source,
+              target: edge.target,
+              relation: edge.relation,
+       });
+     }
+   }
+ }
 
     return { nodes, links };
   }, [bundle, disciplineMap, expandedFields, expandedTopics, selectedNodeId]);
