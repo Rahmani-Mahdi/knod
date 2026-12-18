@@ -1,0 +1,425 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-12-18T00:00:00.000Z",
+  "disciplines": [
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "color": "#F59E0B",
+      "description": "Foundational structures, calculus, probability, and control theory."
+    },
+    {
+      "id": "physics",
+      "name": "Physics",
+      "color": "#5A8FF3",
+      "description": "Classical, electromagnetic, and quantum systems including superconducting qubits."
+    },
+    {
+      "id": "computer-science",
+      "name": "Computer Science",
+      "color": "#10B981",
+      "description": "Algorithms, systems architecture, hardware DSP, and web engineering."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "math-linear-algebra",
+      "title": "Linear Algebra",
+      "disciplineId": "mathematics",
+      "summary": "Vector spaces, matrices, eigenvalues, and inner products essential for quantum mechanics and graphics.",
+      "difficulty": "beginner",
+      "resources": [
+        {
+          "id": "r-la-1",
+          "title": "3Blue1Brown: Essence of Linear Algebra",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "type": "video",
+          "status": "approved",
+          "upvotes": 42
+        }
+      ]
+    },
+    {
+      "id": "math-calculus",
+      "title": "Multivariable Calculus",
+      "disciplineId": "mathematics",
+      "summary": "Partial derivatives, gradients, vector fields, and multiple integrals.",
+      "difficulty": "beginner",
+      "resources": [
+        {
+          "id": "r-calc-1",
+          "title": "MIT OCW 18.02 Multivariable Calculus",
+          "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/",
+          "type": "course",
+          "status": "approved",
+          "upvotes": 31
+        }
+      ]
+    },
+    {
+      "id": "math-diff-eq",
+      "title": "Differential Equations",
+      "disciplineId": "mathematics",
+      "summary": "Ordinary and partial differential equations modeling dynamical systems.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "math-complex-analysis",
+      "title": "Complex Analysis",
+      "disciplineId": "mathematics",
+      "summary": "Functions of complex variables, contour integration, and analyticity.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "math-probability",
+      "title": "Probability & Stochastic Processes",
+      "disciplineId": "mathematics",
+      "summary": "Random variables, Bayes' theorem, Markov chains, and stochastic differential equations.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "math-fourier",
+      "title": "Fourier & Signal Analysis",
+      "disciplineId": "mathematics",
+      "summary": "Frequency-domain decomposition, transforms, and spectral filtering.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "math-control-theory",
+      "title": "Classical & Modern Control Theory",
+      "disciplineId": "mathematics",
+      "summary": "Feedback loops, PID controllers, state-space models, and Kalman filtering.",
+      "difficulty": "advanced",
+      "resources": [
+        {
+          "id": "r-ctrl-1",
+          "title": "Steve Brunton: Control Bootcamp",
+          "url": "https://databookuw.com/",
+          "type": "course",
+          "status": "approved",
+          "upvotes": 27
+        }
+      ]
+    },
+    {
+      "id": "math-optimization",
+      "title": "Numerical Optimization",
+      "disciplineId": "mathematics",
+      "summary": "Gradient descent, convex optimization, and trajectory optimization methods.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "phys-classical",
+      "title": "Classical Mechanics",
+      "disciplineId": "physics",
+      "summary": "Newtonian, Lagrangian, and Hamiltonian formulations of physical motion.",
+      "difficulty": "beginner",
+      "resources": [
+        {
+          "id": "r-cm-1",
+          "title": "The Feynman Lectures on Physics Vol. I",
+          "url": "https://www.feynmanlectures.caltech.edu/I_toc.html",
+          "type": "book",
+          "status": "approved",
+          "upvotes": 50
+        }
+      ]
+    },
+    {
+      "id": "phys-em",
+      "title": "Electromagnetism",
+      "disciplineId": "physics",
+      "summary": "Maxwell's equations, waves, cavities, and microwave transmission lines.",
+      "difficulty": "intermediate",
+      "resources": [
+        {
+          "id": "r-em-1",
+          "title": "The Feynman Lectures on Physics Vol. II",
+          "url": "https://www.feynmanlectures.caltech.edu/II_toc.html",
+          "type": "book",
+          "status": "approved",
+          "upvotes": 44
+        }
+      ]
+    },
+    {
+      "id": "phys-qm",
+      "title": "Quantum Mechanics",
+      "disciplineId": "physics",
+      "summary": "Hilbert spaces, Schrödinger equation, spin, and unitary time evolution.",
+      "difficulty": "intermediate",
+      "resources": [
+        {
+          "id": "r-qm-1",
+          "title": "The Feynman Lectures on Physics Vol. III",
+          "url": "https://www.feynmanlectures.caltech.edu/III_toc.html",
+          "type": "book",
+          "status": "approved",
+          "upvotes": 48
+        }
+      ]
+    },
+    {
+      "id": "phys-open-quantum",
+      "title": "Open Quantum Systems",
+      "disciplineId": "physics",
+      "summary": "Density matrices, decoherence, T1/T2 relaxation, and Lindblad master equations.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "phys-superconducting-circuits",
+      "title": "Superconducting Circuits & Josephson Junctions",
+      "disciplineId": "physics",
+      "summary": "Macroscopic quantum coherence, nonlinear inductors, and circuit quantization.",
+      "difficulty": "advanced",
+      "resources": [
+        {
+          "id": "r-sc-1",
+          "title": "A Quantum Engineer's Guide to Superconducting Qubits",
+          "url": "https://arxiv.org/abs/1904.06560",
+          "type": "paper",
+          "status": "approved",
+          "upvotes": 61
+        }
+      ]
+    },
+    {
+      "id": "phys-circuit-qed",
+      "title": "Circuit QED",
+      "disciplineId": "physics",
+      "summary": "Coupling artificial atoms to microwave resonators in the Jaynes-Cummings regime.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "phys-transmon",
+      "title": "Transmon Qubits",
+      "disciplineId": "physics",
+      "summary": "Charge-insensitive superconducting qubits designed for high coherence and microwave control.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "phys-quantum-measurement",
+      "title": "Quantum Measurement Theory",
+      "disciplineId": "physics",
+      "summary": "Projective measurements, POVMs, weak measurements, and measurement back-action.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "phys-dispersive-readout",
+      "title": "Dispersive Qubit Readout",
+      "disciplineId": "physics",
+      "summary": "Extracting qubit state via state-dependent frequency shifts of a coupled microwave resonator.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "phys-quantum-trajectories",
+      "title": "Quantum Trajectories & Filtering",
+      "disciplineId": "physics",
+      "summary": "Stochastic master equations and real-time quantum state estimation from noisy measurement records.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "phys-optimal-control",
+      "title": "Quantum Optimal Control (GRAPE/CRAB)",
+      "disciplineId": "physics",
+      "summary": "Pulse shaping algorithms that synthesize high-fidelity gates while minimizing leakage.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "phys-dynamical-decoupling",
+      "title": "Dynamical Decoupling",
+      "disciplineId": "physics",
+      "summary": "Open-loop pulse sequences that suppress low-frequency environmental noise.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "phys-quantum-feedback",
+      "title": "Quantum Feedback Control",
+      "disciplineId": "physics",
+      "summary": "Closed-loop active stabilization, fast reset, and real-time error mitigation using measurement feedback.",
+      "difficulty": "advanced",
+      "resources": [
+        {
+          "id": "r-qfc-1",
+          "title": "QuTiP: Quantum Toolbox in Python",
+          "url": "https://qutip.org/",
+          "type": "documentation",
+          "status": "approved",
+          "upvotes": 35
+        }
+      ]
+    },
+    {
+      "id": "cs-programming",
+      "title": "Programming Fundamentals",
+      "disciplineId": "computer-science",
+      "summary": "Variables, control flow, functions, types, and modular software design.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "cs-data-structures",
+      "title": "Data Structures",
+      "disciplineId": "computer-science",
+      "summary": "Arrays, hash maps, trees, graphs, and memory layout tradeoffs.",
+      "difficulty": "beginner",
+      "resources": []
+    },
+    {
+      "id": "cs-algorithms",
+      "title": "Algorithms & Graph Traversal",
+      "disciplineId": "computer-science",
+      "summary": "BFS, DFS, shortest paths, topological sort, and complexity analysis.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "cs-architecture",
+      "title": "Computer Architecture",
+      "disciplineId": "computer-science",
+      "summary": "CPUs, memory hierarchy, caches, and digital logic fundamentals.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "cs-fpga-dsp",
+      "title": "FPGA & Real-Time DSP",
+      "disciplineId": "computer-science",
+      "summary": "Low-latency digital signal processing and hardware state machines for sub-microsecond control loops.",
+      "difficulty": "advanced",
+      "resources": []
+    },
+    {
+      "id": "cs-os",
+      "title": "Operating Systems",
+      "disciplineId": "computer-science",
+      "summary": "Processes, threads, virtual memory, concurrency, and file systems.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "cs-networking",
+      "title": "Computer Networking",
+      "disciplineId": "computer-science",
+      "summary": "TCP/IP, DNS, HTTP/HTTPS, TLS, and how data travels across the internet.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "cs-databases",
+      "title": "Relational Databases & SQL",
+      "disciplineId": "computer-science",
+      "summary": "Schema design, indexing, transactions, and querying with PostgreSQL.",
+      "difficulty": "intermediate",
+      "resources": [
+        {
+          "id": "r-db-1",
+          "title": "PostgreSQL Official Documentation",
+          "url": "https://www.postgresql.org/docs/",
+          "type": "documentation",
+          "status": "approved",
+          "upvotes": 29
+        }
+      ]
+    },
+    {
+      "id": "cs-web-fundamentals",
+      "title": "Web Fundamentals (HTML, CSS, TypeScript)",
+      "disciplineId": "computer-science",
+      "summary": "Browser DOM, responsive styling, React components, and type-safe frontend engineering.",
+      "difficulty": "beginner",
+      "resources": [
+        {
+          "id": "r-web-1",
+          "title": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/",
+          "type": "documentation",
+          "status": "approved",
+          "upvotes": 55
+        }
+      ]
+    },
+    {
+      "id": "cs-backend-apis",
+      "title": "Backend APIs & Authentication",
+      "disciplineId": "computer-science",
+      "summary": "REST endpoints, OAuth, session management, schema validation, and rate limiting.",
+      "difficulty": "intermediate",
+      "resources": []
+    },
+    {
+      "id": "cs-distributed-systems",
+      "title": "Distributed Systems & Offline Sync",
+      "disciplineId": "computer-science",
+      "summary": "Caching, replication, consistency models, and resilient client-server architectures.",
+      "difficulty": "advanced",
+      "resources": []
+    }
+  ],
+  "edges": [
+    { "source": "math-calculus", "target": "math-diff-eq", "relation": "prerequisite" },
+    { "source": "math-linear-algebra", "target": "math-diff-eq", "relation": "prerequisite" },
+    { "source": "math-calculus", "target": "math-complex-analysis", "relation": "prerequisite" },
+    { "source": "math-calculus", "target": "math-probability", "relation": "prerequisite" },
+    { "source": "math-complex-analysis", "target": "math-fourier", "relation": "prerequisite" },
+    { "source": "math-diff-eq", "target": "math-fourier", "relation": "prerequisite" },
+    { "source": "math-diff-eq", "target": "math-control-theory", "relation": "prerequisite" },
+    { "source": "math-linear-algebra", "target": "math-control-theory", "relation": "prerequisite" },
+    { "source": "math-fourier", "target": "math-control-theory", "relation": "prerequisite" },
+    { "source": "math-linear-algebra", "target": "math-optimization", "relation": "prerequisite" },
+    { "source": "math-calculus", "target": "math-optimization", "relation": "prerequisite" },
+
+    { "source": "math-calculus", "target": "phys-classical", "relation": "prerequisite" },
+    { "source": "phys-classical", "target": "phys-em", "relation": "prerequisite" },
+    { "source": "math-diff-eq", "target": "phys-em", "relation": "prerequisite" },
+    { "source": "math-linear-algebra", "target": "phys-qm", "relation": "prerequisite" },
+    { "source": "phys-classical", "target": "phys-qm", "relation": "prerequisite" },
+    { "source": "phys-qm", "target": "phys-open-quantum", "relation": "prerequisite" },
+    { "source": "math-probability", "target": "phys-open-quantum", "relation": "prerequisite" },
+    { "source": "phys-em", "target": "phys-superconducting-circuits", "relation": "prerequisite" },
+    { "source": "phys-qm", "target": "phys-superconducting-circuits", "relation": "prerequisite" },
+    { "source": "phys-superconducting-circuits", "target": "phys-circuit-qed", "relation": "prerequisite" },
+    { "source": "phys-circuit-qed", "target": "phys-transmon", "relation": "prerequisite" },
+    { "source": "phys-open-quantum", "target": "phys-quantum-measurement", "relation": "prerequisite" },
+    { "source": "phys-circuit-qed", "target": "phys-dispersive-readout", "relation": "prerequisite" },
+    { "source": "phys-quantum-measurement", "target": "phys-dispersive-readout", "relation": "prerequisite" },
+    { "source": "phys-quantum-measurement", "target": "phys-quantum-trajectories", "relation": "prerequisite" },
+    { "source": "math-probability", "target": "phys-quantum-trajectories", "relation": "prerequisite" },
+    { "source": "phys-qm", "target": "phys-optimal-control", "relation": "prerequisite" },
+    { "source": "math-optimization", "target": "phys-optimal-control", "relation": "prerequisite" },
+    { "source": "phys-open-quantum", "target": "phys-dynamical-decoupling", "relation": "prerequisite" },
+    { "source": "phys-dispersive-readout", "target": "phys-quantum-feedback", "relation": "prerequisite" },
+    { "source": "phys-quantum-trajectories", "target": "phys-quantum-feedback", "relation": "prerequisite" },
+    { "source": "math-control-theory", "target": "phys-quantum-feedback", "relation": "prerequisite" },
+    { "source": "phys-transmon", "target": "phys-quantum-feedback", "relation": "related" },
+    { "source": "cs-fpga-dsp", "target": "phys-quantum-feedback", "relation": "related" },
+
+    { "source": "cs-programming", "target": "cs-data-structures", "relation": "prerequisite" },
+    { "source": "cs-data-structures", "target": "cs-algorithms", "relation": "prerequisite" },
+    { "source": "cs-programming", "target": "cs-architecture", "relation": "prerequisite" },
+    { "source": "cs-architecture", "target": "cs-fpga-dsp", "relation": "prerequisite" },
+    { "source": "math-fourier", "target": "cs-fpga-dsp", "relation": "prerequisite" },
+    { "source": "cs-architecture", "target": "cs-os", "relation": "prerequisite" },
+    { "source": "cs-os", "target": "cs-networking", "relation": "prerequisite" },
+    { "source": "cs-data-structures", "target": "cs-databases", "relation": "prerequisite" },
+    { "source": "cs-programming", "target": "cs-web-fundamentals", "relation": "prerequisite" },
+    { "source": "cs-web-fundamentals", "target": "cs-backend-apis", "relation": "prerequisite" },
+    { "source": "cs-networking", "target": "cs-backend-apis", "relation": "prerequisite" },
+    { "source": "cs-databases", "target": "cs-backend-apis", "relation": "prerequisite" },
+    { "source": "cs-backend-apis", "target": "cs-distributed-systems", "relation": "prerequisite" },
+    { "source": "cs-algorithms", "target": "cs-distributed-systems", "relation": "related" }
+  ]
+}
