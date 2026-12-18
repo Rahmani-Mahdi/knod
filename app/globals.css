@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #FAF7F0;
+  --ink-primary: #24211D;
+  --ink-muted: #5C564D;
+  --surface: #F2EDE2;
+  --border-subtle: rgba(36, 33, 29, 0.14);
+}
+
+[data-theme="charcoal"] {
+  --bg-canvas: #17181C;
+  --ink-primary: #ECE8E0;
+  --ink-muted: #A39E93;
+  --surface: #212329;
+  --border-subtle: rgba(236, 232, 224, 0.14);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  margin: 0;
+  overflow: hidden;
+}
+
+.font-textbook {
+  font-family: "Century Schoolbook", Georgia, "Times New Roman", serif;
+}
