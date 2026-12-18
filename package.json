@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "check:links": "tsx scripts/check-links.ts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
